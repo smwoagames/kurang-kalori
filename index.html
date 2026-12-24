@@ -94,6 +94,8 @@ button.txt{white-space:nowrap}.sug{margin-top:14px;border-top:1px solid var(--li
 .opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;margin-top:8px;border-radius:16px}.opt span{flex:1}.opt b{display:block;font-size:15px;line-height:1.35}.opt small{display:block;margin-top:2px}.opt i{font-style:normal;font-size:14px;color:#fff;background:var(--fill);border-radius:99px;padding:6px 14px}
 .opt .good{color:var(--sr)}.opt .bad{color:var(--red)}
 .add{margin-top:12px;width:100%}
+.rw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.rw .row{flex:1;border:0}.rm{flex:none;width:44px;padding:0;margin-right:-8px;background:none;border:0;color:var(--mute);display:grid;place-items:center}.rm svg{width:21px;height:21px}
+.nt{display:grid;gap:8px;padding:14px 0 4px}.nt .row{border-bottom:1px solid var(--line)}.nt h3{font-size:15px}.nt a{color:var(--blue)}.net{width:100%;margin-top:12px}
 .note{padding:12px 16px;margin-bottom:14px}
 .src{margin:22px 4px 0;font-size:14px;color:var(--mute)}.src a{color:inherit}
 .bars{display:grid;gap:8px;margin-top:16px}
@@ -127,12 +129,12 @@ dialog::backdrop{background:#04100f80}
 @media(max-width:600px){dialog{margin:auto 0 0;border-radius:28px 28px 0 0}dialog.tall{height:92%}}
 @media(min-width:601px){dialog.tall{height:720px}}
 .dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;gap:8px}
-.db{padding:4px 16px 16px;overflow-y:auto;flex:1;display:grid;gap:14px;align-content:start}
+.db{padding:4px 16px 16px;overflow-y:auto;flex:1;display:grid;grid-auto-rows:max-content;gap:14px;align-content:start}
 .df{padding:12px 16px 16px;border-top:1px solid var(--line);display:grid;gap:10px;background:var(--soft)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none}.chips button{flex:none;padding-inline:14px;border-radius:99px}.chips [aria-pressed=true]{background:var(--fill);color:#fff}
 .q{display:flex;align-items:center;gap:8px}.q button{width:48px;padding:0;font-size:22px}.q output{min-width:56px;text-align:center;font-weight:700}.q .go{flex:1;width:auto;font-size:16px;padding-inline:8px}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:6px 8px 6px 16px;display:flex;gap:8px;align-items:center;z-index:9;width:max-content;max-width:calc(100% - 32px);min-height:48px;font-weight:600}
-dialog #toast{bottom:auto;top:12px}
+dialog #toast{bottom:auto;top:10px;left:12px;transform:none;max-width:calc(100% - 116px);line-height:1.25} /* jangan tutup butang Tutup */
 #toast button{background:none;border:0;color:inherit;text-decoration:underline}
 .boot{min-height:60vh;display:grid;place-items:center;text-align:center;padding:16px}
 @media(prefers-reduced-transparency:reduce){:root{--glass:var(--solid);--sheet:var(--solid)}nav .w{background:var(--solid)}}
@@ -397,7 +399,7 @@ const putItem=(date,id,v)=>write('log',date,{date,target:dayOf(date).target,item
 
 // ---------- Paparan ----------
 const I=(p,a='')=>`<svg viewBox="0 0 24 24" aria-hidden="true" ${/fill=/.test(a)?a:'fill="currentColor" '+a}>${p}</svg>`,ST='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-const IC={kiri:I('<path d="M15 4l-8 8 8 8"/>',ST+' width="26"'),kanan:I('<path d="M9 4l8 8-8 8"/>',ST+' width="26"'),orang:I('<circle cx="12" cy="8" r="4.5"/><path d="M3 21q1-7 9-7t9 7z"/>'),pen:I('<path d="M4 20l1-5L16 4l4 4L9 19z"/>'),tambah:I('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',ST+' width="26"'),
+const IC={padam:I('<path d="M4 7h16M9 7V4h6v3M6.500 7l1 13h9l1-13M10 11v5M14 11v5"/>',ST),kiri:I('<path d="M15 4l-8 8 8 8"/>',ST+' width="26"'),kanan:I('<path d="M9 4l8 8-8 8"/>',ST+' width="26"'),orang:I('<circle cx="12" cy="8" r="4.5"/><path d="M3 21q1-7 9-7t9 7z"/>'),pen:I('<path d="M4 20l1-5L16 4l4 4L9 19z"/>'),tambah:I('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',ST+' width="26"'),
 utama:I('<path d="M12 3l10 9h-3v9h-5v-6h-4v6H5v-9H2z"/>'),makan:I('<path d="M7 3v18M4 3v5q0 3 3 3t3-3V3M17 21V3q-4 2-4 8 0 2 4 2"/>',ST),senaman:I('<path d="M1 10h2V7h4v10H3v-3H1zM23 10h-2V7h-4v10h4v-3h2zM8 11h8v2H8z"/>'),maju:I('<path d="M3 21v-5h3v5zM8 21v-8h3v8zM13 21V9h3v12zM18 21V4h3v17z"/>'),
 air:I('<path d="M5 4h14l-2 17H7z" fill="#cfe9fb"/><path d="M5.6 9h12.8L17 21H7z" fill="#3f9fe0"/><path d="M9 12l3-1 1 3-3 1z" fill="#fff" opacity=".7"/>'),makro:I('<path d="M12 12V3a9 9 0 0 1 9 9z" fill="#d6a63b"/><path d="M12 12h9a9 9 0 0 1-15 6.700z" fill="#cb2641"/><path d="M12 12L6 18.700A9 9 0 0 1 12 3z" fill="#6fbcf4"/>'),
 langkah:I('<circle cx="13" cy="4" r="2.200"/><path d="M12 8l-1 6 4 3 1 5M11 14l-2 4-3 3M12 8l-4 2-1 4M12.500 8l2 4 3 1"/>','fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"'),berat:I('<rect x="3" y="4" width="18" height="17" rx="4" fill="#3f9a55"/><path d="M7 11a5 5 0 0 1 10 0z" fill="#fff"/><path d="M12 11l2-3" stroke="#cb2641" stroke-width="1.600"/>')};
@@ -536,7 +538,7 @@ ${d.left<=0?'<p class="mute">Kalori hari ini dah cukup. Kalau masih lapar, ini p
 function vMakan(){
   const d=dayOf(cur());
   return`${dayNav()}<p class="mute" style="text-align:center;margin-bottom:18px">${fmt(d.ate)} dimakan, ${d.left<0?'lebih':'baki'} ${fmt(Math.abs(d.left))} kcal</p><div class="meals">${Object.entries(MEALS).map(([m,t])=>`<section><div class="mh"><i style="background:var(--${m})"></i><h3>${t}</h3><span class="num">${fmt(d.sum[m])}</span></div>
-${d.items.filter(i=>i.m===m).map(i=>{const x=mac(i),q=i.q||1,e=ext(i),et=xtx(Object.fromEntries(XK.map(y=>[y,e[y]==null?null:e[y]*q])));return`<button class="row" data-edit="${esc(i.id)}"><span>${esc(i.n)}<small>${esc(qty(i)+(i.u||''))}</small>${x?`<small>${mtx({p:x.p*q,c:x.c*q,f:x.f*q})}</small>`:''}${et?`<small>${et}</small>`:''}</span><b>${fmt(i.k*q)}</b></button>`}).join('')}
+${d.items.filter(i=>i.m===m).map(i=>{const x=mac(i),q=i.q||1,e=ext(i),et=xtx(Object.fromEntries(XK.map(y=>[y,e[y]==null?null:e[y]*q])));return`<div class="rw"><button class="row" data-edit="${esc(i.id)}"><span>${esc(i.n)}<small>${esc(qty(i)+(i.u||''))}</small>${x?`<small>${mtx({p:x.p*q,c:x.c*q,f:x.f*q})}</small>`:''}${et?`<small>${et}</small>`:''}</span><b>${fmt(i.k*q)}</b></button><button class="rm" data-rm="${esc(i.id)}" aria-label="Padam ${esc(i.n)}">${IC.padam}</button></div>`}).join('')}
 <button class="add" data-add="${m}">Tambah ${m==='k'?'snek':'makanan'}</button>${sugBox(d,m)}</section>`).join('')}</div>`}
 
 function vMaju(){
@@ -603,6 +605,7 @@ ${isNew?'':`<div id="pasang">${pasangBox()}</div>`}
 <p style="margin-top:10px">Kalori makanan daripada <a href="https://jknpahang.moh.gov.my/hoshas/muat-turun/kospen-plus/73-bank-kalori-makanan-2022/file">Bank Kalori Makanan 2022</a> dan <a href="https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/BeSS_Bank-Calorie-Bahagian-Pemakanan-1.pdf">Bank Kalori BeSS</a>, KKM. Hidangan kedai selalunya lebih besar daripada hidangan dalam senarai.</p>
 <p style="margin-top:10px">Protein, karbohidrat dan lemak ialah anggaran kasar, bukan angka KKM. Sasaran protein 1.4 g bagi setiap kg berat sasaran, lemak 28% daripada kalori, selebihnya karbohidrat.</p>
 <p style="margin-top:10px">Had harian: garam 5 g (1 sudu teh, semua sumber) dan gula 37.5 g (7.5 sudu teh). Serat pula sasaran, 25 g, daripada julat 20 hingga 30 g dalam RNI Malaysia 2017. Gula di sini ialah gula ditambah dan gula jus. Gula semula jadi dalam buah tidak dikira. Garam, gula dan serat setiap makanan juga anggaran.</p>
+<p style="margin-top:10px">${NETINFO}</p>
 <p style="margin-top:10px">Rekod tidak dihantar ke mana-mana. Orang lain yang buka apps ini tidak nampak rekod awak.</p></div>`}
 function readForm(){
   const f=ui.form,y=new Date().getFullYear(),p={jantina:f.jantina,lahir:num(f.lahir),tinggi:num(f.tinggi),sasaran:num(f.sasaran),aktiviti:+f.aktiviti,defisit:+f.defisit,hamil:!!f.hamil},w=num(f.berat);
@@ -647,12 +650,53 @@ function closeDlg(){ui.dlg=null;if(dlg.open)dlg.close();save()}
 const allFoods=()=>[...live(D.makanan).map(([id,v])=>({g:'saya',id,...v})),...FOODS];
 function freq(){const c={};Object.values(D.log).forEach(d=>live(d).forEach(([,i])=>{if(i.m!=='x'){const x=mac(i);(c[i.n]??={c:0,g:'',n:i.n,k:i.k,u:i.u,...(x?{p:x.p,c1:x.c,f:x.f}:{}),...ext(i)}).c++}}));return Object.values(c).sort((a,b)=>b.c-a.c).slice(0,12).map(({c1,c,...x})=>({...x,...(c1!=null?{c:c1}:{})}))}
 let shownFoods=[];
+// ---------- Carian kalori di internet ----------
+const NET={},had=(v,b)=>{v=typeof v==='string'?parseFloat(v):v;return typeof v==='number'&&v>=0&&v<=b?Math.round(v*10)/10:null}; // hasil ikut perkataan carian
+// Angka dari luar disemak dahulu: buang yang tiada kalori atau makronya tidak masuk akal
+function kemas(x){
+  const n=String(x?.n??'').trim().slice(0,60),k=had(x?.k,5000);if(!n||k==null)return null;
+  let[p,c,f]=[x.p,x.c,x.f].map(v=>had(v,500));
+  if([p,c,f].some(v=>v==null))p=c=f=null;else{const e=4*p+4*c+9*f;if(Math.abs(e-k)>Math.max(40,k*.35))return null}
+  return{g:'net',n,k:Math.round(k),u:String(x.u||'1 hidangan').slice(0,60),p,c,f,gr:had(x.gr,100),gu:had(x.gu,500),sr:had(x.sr,200)};
+}
+const NETINFO='Carian internet guna <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a> (lesen ODbL), diisi oleh orang ramai, jadi semak dengan label. Gula di situ selalunya jumlah gula, termasuk gula semula jadi. Hanya perkataan carian dihantar.';
+const NETSRC='Untuk makanan berbungkus, daripada Open Food Facts. Perkataan carian sahaja dihantar.',NETWAIT='Sedang cari di Open Food Facts.';
+const NETMORE=q=>`<small>Makanan masak atau dari kedai? <a href="https://www.google.com/search?q=${encodeURIComponent('kalori '+q)}" target="_blank" rel="noopener noreferrer">Cari di Google</a>, kemudian tekan "Isi sendiri".</small>`;
+async function sumber(q){
+  const kata=q.replace(/[^\p{L}\p{N}%. ]/gu,' ').replace(/\b(and|or|not)\b/gi,' ').replace(/\s+/g,' ').trim();if(!kata)return{L:[],src:[]};
+  const r=await fetch('https://search.openfoodfacts.org/search?'+new URLSearchParams({q:kata,page_size:'40',langs:'ms,en',fields:'code,product_name,brands,serving_quantity,serving_size,nutriments'}),{signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw{code:r.status===429?'rate_limited':'ralat'};
+  const ada=new Set(),L=[];
+  // Barkod 955 ialah produk Malaysia, jadi letak dahulu
+  for(const h of((await r.json()).hits||[]).filter(h=>h.product_name).sort((a,b)=>/^955/.test(b.code)-/^955/.test(a.code))){
+    const s=h.nutriments||{},g=+h.serving_quantity>0&&+h.serving_quantity<=1000?+h.serving_quantity:100,x=k=>typeof s[k+'_100g']==='number'?s[k+'_100g']*g/100:null;
+    if(!(s['energy-kcal_100g']<=900))continue;
+    const jenama=String([].concat(h.brands||[])[0]||'').replace(/^\w\w:/,'').replace(/-/g,' ').replace(/(^|\s)\S/g,c=>c.toUpperCase()),nama=String(h.product_name).trim();
+    const v=kemas({n:jenama&&!nama.toLowerCase().includes(jenama.toLowerCase())?nama+' '+jenama:nama,u:Math.round(g*10)/10+(/\d\s*ml\b/i.test(h.serving_size||'')?' ml':' g'),k:x('energy-kcal'),p:x('proteins'),c:x('carbohydrates'),f:x('fat'),gr:x('salt'),gu:x('added-sugars')??x('sugars'),sr:x('fiber')});
+    if(!v)continue;const id=(v.n+v.u).toLowerCase();if(ada.has(id))continue;ada.add(id);L.push(v);if(L.length===8)break;
+  }
+  return{L,src:L.length?[{url:'https://world.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(kata),title:'Open Food Facts'}]:[]};
+}
+// </carian>
+async function cari(){
+  const q=(ui.dlg?.q||'').toLowerCase().trim();if(q.length<2||NET[q]?.s==='cari')return;
+  const lukis=()=>{if(ui.dlg?.t!=='food')return;const now=(ui.dlg.q||'').toLowerCase().trim();if(now===q)foodList()};
+  NET[q]={s:'cari'};lukis();
+  try{const r=await sumber(q),L=r.L.map(kemas).filter(Boolean);NET[q]=L.length?{L,src:r.src}:{e:'Tiada padanan yang boleh dipercayai. Cuba nama lain, atau tekan "Isi sendiri".'}}
+  catch(e){NET[q]={e:e?.pesan||({not_granted:'Carian perlukan kebenaran awak. Tekan Cuba lagi dan benarkan.',rate_limited:'Had carian sudah dicapai buat masa ini. Cuba sebentar lagi.'})[e?.code]||'Carian tidak berjaya. Semak sambungan internet, kemudian cuba lagi.'}}
+  lukis();
+}
 function foodList(){
   const o=ui.dlg,q=(o.q||'').toLowerCase().trim();let L=allFoods();
   if(q)L=L.filter(f=>q.split(/\s+/).every(w=>(f.n+' '+(ALIAS[f.n]||'')).toLowerCase().includes(w)));
   else if(o.g==='kerap')L=freq();else L=L.filter(f=>f.g===o.g);
-  shownFoods=L;
-  $('fl').innerHTML=L.map((f,i)=>`<button class="row" data-pick="${i}"><span>${esc(f.n)}<small>${esc(f.u||'1 hidangan')}</small>${f.p!=null?`<small>${mtx(f)}</small>`:''}</span><b>${fmt(f.k)}</b></button>`).join('')||`<p class="mute" style="padding:12px 0">${q?'Tiada dalam senarai. Tekan "Isi sendiri" untuk masukkan kalori.':'Belum ada makanan di sini.'}</p>`;
+  const net=NET[q];shownFoods=net?.L?[...L,...net.L]:L;
+  const row=(f,i)=>`<button class="row" data-pick="${i}"><span>${esc(f.n)}<small>${esc(f.u||'1 hidangan')}</small>${f.p!=null?`<small>${mtx(f)}</small>`:''}</span><b>${fmt(f.k)}</b></button>`;
+  $('fl').innerHTML=(L.map(row).join('')||`<p class="mute" style="padding:12px 0">${q?'Tiada dalam senarai apps.':'Belum ada makanan di sini.'}</p>`)+(q.length<2?'':
+   `<div class="nt" aria-live="polite">${!net?`<button class="go net" data-net="1">Cari kalori di internet</button><small>${NETSRC}</small>`
+    :net.s==='cari'?`<p class="mute">${NETWAIT}</p>`
+    :net.L?.length?`<h3>Daripada internet</h3>${net.L.map((f,i)=>row(f,L.length+i)).join('')}<small>Semak hidangan dan angka sebelum tambah.</small>${net.src.length?`<small>Sumber: ${net.src.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`).join(', ')}</small>`:''}${NETMORE(q)}`
+    :`<p>${esc(net.e)}</p>${NETMORE(q)}<button data-net="1">Cuba lagi</button>`}</div>`);
   document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.g===o.g));
 }
 const stepper=(o,btn)=>`<div class="q"><button data-q="-.5" aria-label="Kurang">−</button><output>${String(o.qty).replace(/^0\.5$/,'½').replace('.5','½')}</output><button data-q=".5" aria-label="Tambah">+</button><button class="go" data-ok="1">${btn}</button></div>`;
@@ -661,13 +705,13 @@ function preWarn(p,q){
   return O.length?`<p class="warn over" style="margin:0;padding:8px 12px" role="status">${WI}<b style="align-self:center">Kalau tambah: ${O.map(x=>`${x.t.toLowerCase()} lebih ${(x.md===2?fmt:f1)(x.a-x.h)}${x.u}`).join(', ')}</b></p>`:''}
 function foot(){
   const o=ui.dlg,p=o.pick;$('df').hidden=!p;
-  if(p)$('df').innerHTML=`<div><b>${esc(p.n)}</b> <small>${esc(p.u||'1 hidangan')}</small>${xtx(ext(p))?`<small style="display:block">${xtx(ext(p))}</small>`:''}</div>${preWarn(p,o.qty)}${stepper(o,'Tambah '+fmt(p.k*o.qty)+' kcal')}${p.g==='saya'?'<button class="txt" data-delfood="1">Padam dari senarai saya</button>':''}`}
+  if(p)$('df').innerHTML=`<div><b>${esc(p.n)}</b> <small>${esc(p.u||'1 hidangan')}</small>${xtx(ext(p))?`<small style="display:block">${xtx(ext(p))}</small>`:''}</div>${preWarn(p,o.qty)}${stepper(o,'Tambah '+fmt(p.k*o.qty)+' kcal')}${p.g==='net'?'<button data-ubah="1">Ubah angka dahulu</button>':''}${p.g==='saya'?'<button class="txt" data-delfood="1">Padam dari senarai saya</button>':''}`}
 const fld=(k,l,m,ph)=>`<label for="d_${k}">${l}<input id="d_${k}" data-d="${k}" ${m?'inputmode="decimal"':''} autocomplete="off" maxlength="60" value="${esc(ui.dlg[k]??'')}" placeholder="${ph||''}"></label>`;
 function drawDlg(){
   const o=ui.dlg;dlg.classList.toggle('tall',o.t==='food');
   if(o.t==='food'){
     const has=live(D.makanan).length,fr=freq().length;o.g??=fr?'kerap':'nasi';
-    dlg.innerHTML=head(MEALS[o.m])+`<div style="padding:0 16px 8px;display:grid;gap:10px"><div style="display:flex;gap:8px"><input id="d_q" data-d="q" type="search" placeholder="Cari, cth. nasi lemak" aria-label="Cari makanan" value="${esc(o.q||'')}"><button data-own="1" style="flex:none">Isi sendiri</button></div>
+    dlg.innerHTML=head(MEALS[o.m])+`<div style="padding:0 16px 8px;display:grid;gap:10px"><div style="display:flex;gap:8px"><input id="d_q" data-d="q" type="search" placeholder="Taip apa-apa makanan" enterkeyhint="search" aria-label="Cari makanan" value="${esc(o.q||'')}"><button data-own="1" style="flex:none">Isi sendiri</button></div>
 <div class="chips">${[...(fr?[['kerap','Kerap']]:[]),...(has?[['saya','Saya']]:[]),...Object.entries(G)].map(([k,t])=>`<button data-g="${k}">${t}</button>`).join('')}</div></div><div class="db" id="fl" style="gap:0"></div><div class="df" id="df" hidden></div>`;foodList();foot()}
   else if(o.t==='own')dlg.innerHTML=head('Isi sendiri')+`<div class="db">${fld('n','Nama makanan',0,'cth. Nasi ayam gepuk')}${fld('k','Kalori (kcal)',1,'cth. 650')}${fld('p','Protein (g), kalau tahu',1,'')}<div class="two" style="grid-template-columns:1fr 1fr">${fld('c','Karbo (g)',1,'')}${fld('f','Lemak (g)',1,'')}${fld('gr','Garam (g)',1,'')}${fld('gu','Gula (g)',1,'')}</div>${fld('sr','Serat (g)',1,'')}<label class="ck" for="d_keep"><input type="checkbox" id="d_keep" data-d="keep" ${o.keep?'checked':''}>Simpan dalam senarai saya</label><p class="err" id="derr" role="alert"></p><button class="go" data-ok="1">Tambah</button></div>`;
   else if(o.t==='edit'){const x=o.m==='x';dlg.innerHTML=head('Ubah rekod')+`<div class="db">${fld('n','Nama')}${fld('k',x?'Kalori dibakar (kcal)':'Kalori satu hidangan (kcal)',1)}${x?'':`${fld('p','Protein (g), kalau tahu',1,'')}<div class="two" style="grid-template-columns:1fr 1fr">${fld('c','Karbo (g)',1,'')}${fld('f','Lemak (g)',1,'')}${fld('gr','Garam (g)',1,'')}${fld('gu','Gula (g)',1,'')}</div>${fld('sr','Serat (g)',1,'')}<label for="d_m">Waktu makan<select id="d_m" data-d="m">${opts(Object.entries(MEALS),o.m)}</select></label>`}<p class="err" id="derr" role="alert"></p>${x?'<button class="go" data-ok="1">Simpan</button>':stepper(o,'Simpan')}<button class="txt" data-del="1">Padam rekod</button></div>`}
@@ -680,7 +724,7 @@ function exr(){const o=ui.dlg,m=num(o.min);if($('exr'))$('exr').textContent=o.e!
 const derr=t=>{$('derr').textContent=t};
 function ok(){
   const o=ui.dlg,date=cur();
-  if(o.t==='food'){const p=o.pick;putItem(date,uid(),{m:o.m,n:p.n,k:p.k,u:p.u||'',q:o.qty,...(p.p!=null?{p:p.p,c:p.c,f:p.f}:{}),...ext(p),at:Date.now()});o.pick=null;o.qty=1;o.q='';$('d_q').value='';foodList();foot();save();return toast(p.n+' ditambah.')}
+  if(o.t==='food'){const p=o.pick,id=uid();putItem(date,id,{m:o.m,n:p.n,k:p.k,u:p.u||'',q:o.qty,...(p.p!=null?{p:p.p,c:p.c,f:p.f}:{}),...ext(p),at:Date.now()});o.pick=null;o.qty=1;o.q='';$('d_q').value='';foodList();foot();save();return toast(p.n+' ditambah.',()=>padam(date,id),'Batal')}
   if(o.t==='step'){const v=num(String(o.st).replace(/[, ]/g,''));if(!(v>=0&&v<=100000))return derr('Isi angka antara 0 dan 100,000.');write('log',date,{date,target:dayOf(date).target,langkah:Math.round(v)});closeDlg();return toast('Langkah disimpan.')}
   if(o.t==='w'){const v=num(o.kg);if(!/^\d{4}-\d\d-\d\d$/.test(o.date)||o.date>today())return derr('Pilih tarikh hari ini atau sebelumnya.');if(!(v>=30&&v<=300))return derr('Berat perlu antara 30 dan 300 kg.');
     const items={[o.date]:{kg:Math.round(v*10)/10}};if(o.old&&o.old!==o.date)items[o.old]={del:true};ui.form=null;write('berat','',{items});closeDlg();return toast('Berat disimpan.')}
@@ -689,8 +733,8 @@ function ok(){
   let mk={};if(o.t==='own'||o.t==='edit'&&o.m!=='x'){const v=['p','c','f'].map(x=>String(o[x]??'').trim());if(v.some(Boolean)){const a=v.map(x=>x?num(x):0);if(a.some(x=>!(x>=0&&x<=500)))return derr('Makro perlu antara 0 dan 500 g.');mk={p:a[0],c:a[1],f:a[2]}}else mk={p:null,c:null,f:null};
     for(const x of XK){const t=String(o[x]??'').trim(),v=t?num(t):null;if(t&&!(v>=0&&v<=500))return derr('Garam, gula dan serat perlu antara 0 dan 500 g.');mk[x]=v}}
   if(o.t==='edit'){const old=D.log[date]?.items?.[o.id]||{};putItem(date,o.id,{...old,n,k:Math.round(k),m:o.m,...mk,...(o.m==='x'?{}:{q:o.qty})});closeDlg();return toast('Disimpan.')}
-  if(o.t==='own'&&o.keep)write('makanan','',{items:{[uid()]:{n,k:Math.round(k),u:'1 hidangan',...mk}}});
-  putItem(date,uid(),{m:o.t==='ex'?'x':o.m,n,k:Math.round(k),u:o.t==='ex'?'':'1 hidangan',at:Date.now(),...(o.t==='ex'?{}:{q:1,...mk})});closeDlg();toast(n+' ditambah.')}
+  if(o.t==='own'&&o.keep)write('makanan','',{items:{[uid()]:{n,k:Math.round(k),u:o.u||'1 hidangan',...mk}}});
+  putItem(date,uid(),{m:o.t==='ex'?'x':o.m,n,k:Math.round(k),u:o.t==='ex'?'':o.u||'1 hidangan',at:Date.now(),...(o.t==='ex'?{}:{q:o.qty||1,...mk})});closeDlg();toast(n+' ditambah.')}
 const toastEl=$('toast');let tt;function toast(t,undo,lb='Batal padam'){const e=toastEl;(dlg.open?dlg:document.body).append(e);e.hidden=false;e.textContent=t;if(undo){const b=document.createElement('button');b.textContent=lb;b.onclick=()=>{undo();e.hidden=true};e.append(b)}clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?7000:2500)}
 
 // ---------- Peristiwa ----------
@@ -725,10 +769,14 @@ document.addEventListener('click',ev=>{
   else if(s.ok)ok();
   else if(s.delfood){write('makanan','',{items:{[o.pick.id]:{del:true}}});o.pick=null;foodList();foot()}
   else if(s.del&&o.t==='w'){const d=o.old,v=D.berat.items[d];ui.form=null;write('berat','',{items:{[d]:{del:true,kg:v.kg}}});closeDlg();toast('Berat dipadam.',()=>write('berat','',{items:{[d]:{kg:v.kg,del:false}}}))}
-  else if(s.del){const d=cur(),id=o.id,v=D.log[d].items[id];putItem(d,id,{...v,del:true});closeDlg();toast(v.n+' dipadam.',()=>putItem(d,id,{...v,del:false}))}
+  else if(s.rm)padam(cur(),s.rm);
+  else if(s.del){closeDlg();padam(cur(),o.id)}
+  else if(s.net)cari();
+  else if(s.ubah){const p=o.pick;openDlg({t:'own',m:o.m,n:p.n,k:p.k,u:p.u,qty:o.qty,...Object.fromEntries(['p','c','f',...XK].map(x=>[x,p[x]??''])),keep:true})}
   else if(b.id==='psave')saveProfil();
   save();
 });
+function padam(d,id){const v=D.log[d]?.items?.[id];if(!v)return;putItem(d,id,{...v,del:true});toast(v.n+' dipadam.',()=>putItem(d,id,{...v,del:false}))}
 function saveProfil(){const{p,w,e}=readForm();$('ferr').textContent=e;if(e)return;const first=!D.profil||!lastW();
   if(w!==lastW())write('berat','',{items:{[today()]:{kg:Math.round(w*10)/10,del:false}}});
   ui.form=null;ui.tab='utama';ui.date=null;write('profil','',p);scrollTo(0,0);toast(first?'Sasaran siap. Tambah makanan pertama awak.':'Profil disimpan.')}
@@ -737,6 +785,7 @@ document.addEventListener('input',e=>{const t=e.target,v=t.type==='checkbox'?t.c
   if(t.dataset.f){ui.form[t.dataset.f]=v;$('ferr').textContent='';result()}
   else if(t.dataset.d&&ui.dlg){ui.dlg[t.dataset.d]=v;if(t.id==='d_q')foodList();else if(t.id==='d_e'){drawDlg();$('d_e').focus()}else if(t.id==='d_min')exr()}save()});
 dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=search]):not([type=checkbox])')){e.preventDefault();ok()}});
+dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='d_q'){e.preventDefault();e.target.blur();if(!shownFoods.length)cari()}});
 dlg.addEventListener('close',()=>{ui.dlg=null;document.body.append(toastEl);save()});
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()});
 let lastDay=today();const roll=()=>{if(today()!==lastDay){lastDay=today();render()}};setInterval(roll,60000);document.addEventListener('visibilitychange',roll);
