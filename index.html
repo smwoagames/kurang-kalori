@@ -95,6 +95,11 @@ button.txt{white-space:nowrap}.sug{margin-top:14px;border-top:1px solid var(--li
 .opt .good{color:var(--sr)}.opt .bad{color:var(--red)}
 .add{margin-top:12px;width:100%}
 .xi{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 1px 0 #ffffff40}.xi svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}.xi .s{fill:#fff;stroke:none}
+.xi.xs{width:24px;height:24px;border-radius:8px}.xs svg{width:17px;height:17px;stroke-width:3}
+.kh{display:flex;align-items:center;gap:12px}
+.kt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.kt>div{display:flex;gap:10px;align-items:flex-start;padding:12px 10px;border-radius:18px;background:var(--soft);border:1px solid var(--edge)}.kt b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}.kt span{display:block;font-size:13px;line-height:1.25;color:var(--mute);margin-top:3px}.kt .xi{width:36px;height:36px;border-radius:12px}.kt svg{width:24px;height:24px}
+@media(min-width:680px){.kt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cap{margin-top:16px}.cap .hb{max-width:none;margin:0;height:14px;border-radius:9px;background:var(--track);overflow:hidden}.cap .hb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#168379,#3aa95c)}.cap p{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}.cap b{color:var(--ink);font-size:15px}
 .pick [data-ex]{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;line-height:1.2;border-radius:18px}
 .rw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.rw .row{flex:1;border:0}.rm{flex:none;width:44px;padding:0;margin-right:-8px;background:none;border:0;color:var(--mute);display:grid;place-items:center}.rm svg{width:21px;height:21px}
 .nt{display:grid;gap:8px;padding:14px 0 4px}.nt .row{border-bottom:1px solid var(--line)}.nt h3{font-size:15px}.nt a{color:var(--blue)}.net{width:100%;margin-top:12px}
@@ -114,7 +119,7 @@ button.txt{white-space:nowrap}.sug{margin-top:14px;border-top:1px solid var(--li
 .trh{display:flex;justify-content:space-between;align-items:center;gap:10px}.trh .go{white-space:nowrap}.trh b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.03em}.trh span{font-size:14px;color:var(--mute)}
 @media(max-height:680px){.tr .trt{display:none}}
 #wc text{font:13px "Plus Jakarta Sans",sans-serif;fill:var(--mute)}
-.wk{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}.wk th{font-size:13px;font-weight:600;color:var(--mute);padding:4px 0}.wk th:first-child{width:66px;text-align:left;color:var(--ink);font-size:14px}.wk td{padding:2px;text-align:center}.wk i{display:grid;place-items:center;height:30px;border-radius:9px;background:var(--track);font-style:normal;font-weight:700;font-size:13px;color:var(--mute)}.wk .ok{background:light-dark(#c9ead2,#1f5a37);color:light-dark(#1e5e30,#b5efc5)}.wk .no{background:#c62f42;color:#fff}
+.wk{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}.wk th{font-size:13px;font-weight:600;color:var(--mute);padding:4px 0}.wk tbody th span{display:flex;align-items:center;gap:6px}.wk th:first-child{width:82px;text-align:left;color:var(--ink);font-size:14px}.wk td{padding:2px;text-align:center}.wk i{display:grid;place-items:center;height:30px;border-radius:9px;background:var(--track);font-style:normal;font-weight:700;font-size:13px;color:var(--mute)}.wk .ok{background:light-dark(#c9ead2,#1f5a37);color:light-dark(#1e5e30,#b5efc5)}.wk .no{background:#c62f42;color:#fff}
 
 form.two,.two{display:grid;gap:14px 20px;grid-template-columns:minmax(0,1fr)}
 .glass{padding:18px 16px}
@@ -470,7 +475,8 @@ const EXI=[
 ['#cc3f86','#94235c','<circle cx="16" cy="6" r="2.700" class="s"/><path d="M8 5l3 6.500 5 1.500 5-1.500L24 5M16 13v6.500M16 19.500l-6 3.500-1 6M16 19.500l5 4 1.500 5.500"/>'],
 ['#b8243a','#84152a','<path d="M4 7.500h24M6.500 3v9M25.500 3v9" /><circle cx="16" cy="12.500" r="2.600" class="s"/><path d="M10 7.500l1.500 8.500 4.500 2 4.500-2L22 7.500M16 18v4.500M16 22.500l-4.500 2V29M16 22.500l4.500 2V29"/>'],
 ['#5d6f72','#3d4c4f','<path d="M16 7v18M7 16h18"/>']];
-const exIkon=i=>{const[a,b,s]=EXI[i]||EXI.at(-1);return`<i class="xi" style="background:linear-gradient(145deg,${a},${b})"><svg viewBox="0 0 32 32" aria-hidden="true">${s}</svg></i>`},exNo=n=>{const i=EX.findIndex(e=>e[0]===n);return i<0?EXI.length-1:i};
+const jubin=([a,b,s],k='')=>`<i class="xi ${k}" style="background:linear-gradient(145deg,${a},${b})"><svg viewBox="0 0 32 32" aria-hidden="true">${s}</svg></i>`;
+const exIkon=i=>jubin(EXI[i]||EXI.at(-1)),exNo=n=>{const i=EX.findIndex(e=>e[0]===n);return i<0?EXI.length-1:i};
 function vSenaman(){
   const d=dayOf(cur()),wk=Array.from({length:7},(_,i)=>dayOf(shift(today(),-i))).flatMap(x=>x.items.filter(i=>i.m==='x')),min=wk.reduce((a,i)=>a+(parseInt(i.u)||0),0);
   return`${dayNav()}<div class="glass"><div class="big" style="justify-content:center;text-align:center;margin:0 0 8px"><div><b>${fmt(d.burn)}</b><span>kcal hari itu</span></div><div><b>${fmt(min)}</b><span>minit, 7 hari ini</span></div></div>${exRows(d)}</div>
@@ -563,20 +569,40 @@ function vMakan(){
 ${d.items.filter(i=>i.m===m).map(i=>{const x=mac(i),q=i.q||1,e=ext(i),et=xtx(Object.fromEntries(XK.map(y=>[y,e[y]==null?null:e[y]*q])));return`<div class="rw"><button class="row" data-edit="${esc(i.id)}"><span>${esc(i.n)}<small>${esc(hidang(i))}</small>${x?`<small>${mtx({p:x.p*q,c:x.c*q,f:x.f*q})}</small>`:''}${et?`<small>${et}</small>`:''}</span><b>${fmt(i.k*q)}</b></button><button class="rm" data-rm="${esc(i.id)}" aria-label="Padam ${esc(i.n)}">${IC.padam}</button></div>`}).join('')}
 <button class="add" data-add="${m}">Tambah ${m==='k'?'snek':'makanan'}</button>${sugBox(d,m)}</section>`).join('')}</div>`}
 
+// Ikon tab Kemajuan
+const KMI={
+makan:['#168379','#0b5d56','<path d="M10 4v24M6 4v7q0 4 4 4t4-4V4M22 28V4q-5 3-5 11 0 3 5 3"/>'],
+api:['#d9643a','#a8401d','<path d="M16.500 3.500c1 5.500 8 8 8 15.500a8.500 8.500 0 0 1-17 0c0-4 2.500-5.500 2.500-9 2.300.800 3.500 2.500 3.800 4.500 2.200-3 3.200-6.500 2.700-11z"/>'],
+sasar:['#2f8a4b','#1c6233','<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6.500"/><circle cx="16" cy="16" r="2" class="s"/>'],
+jam:['#7a55c7','#523393','<circle cx="16" cy="18.500" r="10"/><path d="M16 18.500V13M12.500 4h7M16 4v4.500"/>'],
+kilat:['#b8243a','#84152a','<path d="M18 3.500L7 18h8l-2 10.500L25 14h-8z"/>'],
+awas:['#b07b10','#7a5604','<path d="M16 5L28.500 27h-25zM16 13.500V19M16 23v.1"/>'],
+timbang:['#1c7fa3','#0f587a','<rect x="4" y="4.500" width="24" height="23.500" rx="6"/><path d="M9.500 15.500a6.500 6.500 0 0 1 13 0zM16 15l2-3"/>'],
+bendera:['#2f8a4b','#1c6233','<path d="M8 28.500V4.500M8 6h16l-4.500 5L24 16H8"/>'],
+turun:['#168379','#0b5d56','<path d="M4 9l8 8 5-5 11 11M28 15v8h-8"/>'],
+naik:['#b07b10','#7a5604','<path d="M4 23l8-8 5 5L28 9M20 9h8v8"/>'],
+kal:['#4d686b','#2b4043','<path d="M16.500 3.500c1 5.500 8 8 8 15.500a8.500 8.500 0 0 1-17 0c0-4 2.500-5.500 2.500-9 2.300.800 3.500 2.500 3.800 4.500 2.200-3 3.200-6.500 2.700-11z"/>'],
+f:['#b07b10','#7a5604','<path d="M16 4q9 11 9 15.500a9 9 0 0 1-18 0Q7 15 16 4z"/>'],
+c:['#c2562c','#8f3817','<path d="M16 29V10M16 10q-4-2.500 0-7 4 4.500 0 7M16 17.500q-7 0-7.500-7 7 0 7.500 7M16 17.500q7 0 7.500-7-7 0-7.500 7M16 25.500q-7 0-7.500-7 7 0 7.500 7M16 25.500q7 0 7.500-7-7 0-7.500 7"/>'],
+gr:['#0f7f99','#07505f','<path d="M10.500 12h11L23.500 28.500h-15zM11.500 12q0-7.500 4.500-7.500t4.500 7.500M14 8.500v.1M18 8.500v.1"/>'],
+gu:['#7a55c7','#4b2d88','<path d="M16 3.500l11 6v13l-11 6-11-6v-13zM5 9.500l11 6 11-6M16 15.500v13"/>']};
+const kotak=(ik,b,t)=>`<div>${jubin(KMI[ik])}<p><b>${b}</b><span>${t}</span></p></div>`;
 function vMaju(){
   const t=today(),P=plan(D.profil,lastW()),days=Array.from({length:7},(_,i)=>shift(t,i-6)).map(x=>({x,...dayOf(x)})),done=days.filter(d=>d.ate>0);
   const max=Math.max(...days.map(d=>Math.max(d.ate,d.target+d.burn)))*1.05,avg=done.length?done.reduce((a,d)=>a+d.ate,0)/done.length:0;
   const ws=weights(),w0=ws[0][1],w1=lastW(),past=done.filter(d=>d.x<t),pavg=past.length?past.reduce((a,d)=>a+d.ate,0)/past.length:0;
-  return`<section class="sec"><h2>Makan 7 hari ini</h2>
-${done.length?`<div class="big"><div><b>${fmt(avg)}</b><span>purata kcal, ${done.length} hari direkod</span></div><div><b>${done.filter(d=>d.left>=0).length}/${done.length}</b><span>hari dalam sasaran</span></div></div>`:'<p class="mute">Belum ada makanan direkod minggu ini. Bar akan muncul lepas rekod pertama.</p>'}
+  const sen=days.flatMap(d=>d.items.filter(i=>i.m==='x')),minit=sen.reduce((a,i)=>a+(parseInt(i.u)||0),0),g=D.profil.sasaran,capai=w0>g?Math.min(100,Math.max(0,(w0-w1)/(w0-g)*100)):null;
+  return`<section class="sec"><div class="kh">${jubin(KMI.makan)}<h2>7 hari ini</h2></div>
+<div class="kt">${kotak('api',done.length?fmt(avg):'–',`purata kcal, ${done.length} hari direkod`)}${kotak('sasar',done.length?`${done.filter(d=>d.left>=0).length}/${done.length}`:'–','hari dalam sasaran')}${kotak('jam',fmt(minit),'minit senaman')}${kotak('kilat',fmt(sen.reduce((a,i)=>a+i.k,0)),'kcal dibakar senaman')}</div>${done.length?'':'<p class="mute" style="margin-top:12px">Belum ada makanan direkod minggu ini. Bar akan muncul lepas rekod pertama.</p>'}
 <div class="bars">${days.map(d=>`<div class="bar"><span>${d.x===t?'Hari ini':HARI[at(d.x).getDay()]}</span><div><i class="${d.left<0?'over':''}" style="width:${d.ate/max*100}%"></i><u style="left:${(d.target+d.burn)/max*100}%"></u></div><b>${d.ate?fmt(d.ate):'–'}</b></div>`).join('')}</div>
 <p class="mute" style="margin-top:10px">Garis tegak ialah sasaran hari itu, termasuk senaman.</p>
-${done.length?`<h3 style="margin-top:26px">Hari yang terlebih</h3><table class="wk"><thead><tr><th></th>${days.map(d=>`<th scope="col">${d.x===t?'Kini':HARI[at(d.x).getDay()].slice(0,3)}</th>`).join('')}</tr></thead><tbody>${status(days[0]).map((n,j)=>`<tr><th scope="row">${n.t}</th>${days.map(d=>{const x=status(d)[j];return`<td>${d.items.some(i=>i.m!=='x')?x.over?`<i class="no" aria-label="Lebih ${fmt(x.a-x.h)}">!</i>`:'<i class="ok" aria-label="Dalam had">✓</i>':'<i aria-label="Tiada rekod">–</i>'}</td>`}).join('')}</tr>`).join('')}</tbody></table><p class="mute" style="margin-top:8px">Merah bermaksud lebih had pada hari itu.</p>`:''}
+${done.length?`<div class="kh" style="margin-top:26px">${jubin(KMI.awas)}<h3>Hari yang terlebih</h3></div><table class="wk"><thead><tr><th></th>${days.map(d=>`<th scope="col">${d.x===t?'Kini':HARI[at(d.x).getDay()].slice(0,3)}</th>`).join('')}</tr></thead><tbody>${status(days[0]).map((n,j)=>`<tr><th scope="row"><span>${jubin(KMI[n.k],'xs')}${n.t}</span></th>${days.map(d=>{const x=status(d)[j];return`<td>${d.items.some(i=>i.m!=='x')?x.over?`<i class="no" aria-label="Lebih ${fmt(x.a-x.h)}">!</i>`:'<i class="ok" aria-label="Dalam had">✓</i>':'<i aria-label="Tiada rekod">–</i>'}</td>`}).join('')}</tr>`).join('')}</tbody></table><p class="mute" style="margin-top:8px">Merah bermaksud lebih had pada hari itu.</p>`:''}
 ${past.length>=3&&pavg<P.floor*.9&&!P.why.startsWith('BMI')?`<p class="note" style="margin:16px 0 0">Purata awak ${fmt(pavg)} kcal sehari, bawah had ${fmt(P.floor)}. Kalau semua makanan sudah direkod, itu terlalu rendah. Makan lebih sedikit, atau jumpa pegawai dietetik.</p>`:''}</section>
-<section class="sec"><div class="sh"><h2>Berat</h2><button class="go" data-w="1">Catat berat</button></div>
-<div class="big"><div><b>${kg(w1)} kg</b><span>terkini</span></div>${ws.length>1?`<div><b>${w1>w0?'+':w1<w0?'−':''}${kg(Math.abs(w1-w0))} kg</b><span>sejak ${pendek(ws[0][0])}</span></div>`:''}<div><b>${kg(D.profil.sasaran)} kg</b><span>sasaran${P.weeks?`, anggaran ${P.weeks} minggu lagi`:''}</span></div></div>
+<section class="sec"><div class="sh"><div class="kh">${jubin(KMI.timbang)}<h2>Berat</h2></div><button class="go" data-w="1">Catat berat</button></div>
+<div class="kt">${kotak('timbang',kg(w1)+' kg','terkini')}${kotak('bendera',kg(g)+' kg','sasaran'+(P.weeks?`, ${P.weeks} minggu lagi`:''))}${ws.length>1?kotak(w1>w0?'naik':'turun',`${w1>w0?'+':w1<w0?'−':''}${kg(Math.abs(w1-w0))} kg`,'sejak '+pendek(ws[0][0])):''}${ws.length>1&&w1>g?kotak('sasar',kg(w1-g)+' kg','lagi ke sasaran'):''}</div>
+${capai!=null?`<div class="cap"><div class="hb" role="img" aria-label="${Math.round(capai)}% perjalanan ke sasaran"><i style="width:${capai}%"></i></div><p><span>Mula ${kg(w0)} kg</span><b>${Math.round(capai)}%</b><span>Sasaran ${kg(g)} kg</span></p></div>`:''}
 ${trend()}
-<div style="margin-top:12px">${ws.slice(-8).reverse().map(([d,v])=>`<button class="row" data-w="${d}"><span>${tarikh(d)}</span><b>${kg(v)} kg</b></button>`).join('')}</div>
+<div style="margin-top:12px">${ws.map(([d,v],i)=>{const z=i?v-ws[i-1][1]:0;return`<button class="row" data-w="${d}"><span style="flex:1">${tarikh(d)}</span>${Math.abs(z)>=.05?`<small>${z<0?'turun':'naik'} ${kg(Math.abs(z))}</small>`:''}<b>${kg(v)} kg</b></button>`}).slice(-8).reverse().join('')}</div>
 ${P.weeks?'<p class="mute" style="margin-top:12px">Anggaran guna 7,700 kcal bagi setiap kg. Penurunan sebenar selalunya makin perlahan bila berat turun.</p>':''}</section>`}
 
 // Trend berat: garis penuh = rekod sebenar, garis putus-putus = jangkaan ikut defisit
