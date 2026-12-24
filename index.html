@@ -99,6 +99,10 @@ button.txt{white-space:nowrap}.sug{margin-top:14px;border-top:1px solid var(--li
 .kh{display:flex;align-items:center;gap:12px}
 .kt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.kt>div{display:flex;gap:10px;align-items:flex-start;padding:12px 10px;border-radius:18px;background:var(--soft);border:1px solid var(--edge)}.kt b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}.kt span{display:block;font-size:13px;line-height:1.25;color:var(--mute);margin-top:3px}.kt .xi{width:36px;height:36px;border-radius:12px}.kt svg{width:24px;height:24px}
 @media(min-width:680px){.kt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.bm{margin-top:14px;font-size:13px}.bl{position:relative;height:20px}.bl>*{position:absolute;transform:translateX(-50%);white-space:nowrap}.bl span{color:var(--mute)}
+.bb{position:relative;display:grid;grid-template-columns:3.5fr 4.5fr 4.5fr 7.5fr;gap:3px;margin:4px 0}.bb i{height:16px;background:#4a9fd0}.bb i:nth-child(1){border-radius:9px 0 0 9px}.bb i:nth-child(2){background:#3aa95c}.bb i:nth-child(3){background:#e0a52c}.bb i:nth-child(4){background:#d2505f;border-radius:0 9px 9px 0}
+.bb u{position:absolute;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;background:#fff;border:6px solid #10272a;box-shadow:0 0 0 2px #fff}.bb .g{width:18px;height:18px;margin:-9px;border-width:2px;background:#fff}
+.bn{display:grid;grid-template-columns:3.5fr 4.5fr 4.5fr 7.5fr;gap:3px;text-align:center;font-weight:600;margin-top:8px}
 .cap{margin-top:16px}.cap .hb{max-width:none;margin:0;height:14px;border-radius:9px;background:var(--track);overflow:hidden}.cap .hb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#168379,#3aa95c)}.cap p{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}.cap b{color:var(--ink);font-size:15px}
 .pick [data-ex]{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;line-height:1.2;border-radius:18px}
 .rw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.rw .row{flex:1;border:0}.rm{flex:none;width:44px;padding:0;margin-right:-8px;background:none;border:0;color:var(--mute);display:grid;place-items:center}.rm svg{width:21px;height:21px}
@@ -324,6 +328,8 @@ function plan(p,w){
   const deficit=Math.max(0,Math.round(tdee-target)),d=deficit<50?0:deficit;
   return{bmr,tdee,bmi,floor,target,deficit:d,why,weeks:d&&p.sasaran<w?Math.ceil((w-p.sasaran)*7700/d/7):0};
 }
+// Had BMI untuk orang Asia
+const bmiKat=b=>b<18.5?'kurang berat':b<23?'normal':b<27.5?'berlebihan berat':'obes';
 const burn=(met,min,w)=>Math.round((met-1)*w*min/60); // tolak tenaga rehat supaya tidak dikira dua kali
 
 // ---------- Simpanan ----------
@@ -586,6 +592,18 @@ f:['#b07b10','#7a5604','<path d="M16 4q9 11 9 15.500a9 9 0 0 1-18 0Q7 15 16 4z"/
 c:['#c2562c','#8f3817','<path d="M16 29V10M16 10q-4-2.500 0-7 4 4.500 0 7M16 17.500q-7 0-7.500-7 7 0 7.500 7M16 17.500q7 0 7.500-7-7 0-7.500 7M16 25.500q-7 0-7.500-7 7 0 7.500 7M16 25.500q7 0 7.500-7-7 0-7.500 7"/>'],
 gr:['#0f7f99','#07505f','<path d="M10.500 12h11L23.500 28.500h-15zM11.500 12q0-7.500 4.500-7.500t4.500 7.500M14 8.500v.1M18 8.500v.1"/>'],
 gu:['#7a55c7','#4b2d88','<path d="M16 3.500l11 6v13l-11 6-11-6v-13zM5 9.500l11 6 11-6M16 15.500v13"/>']};
+KMI.bmi=['#3b4f9e','#26346f','<circle cx="11.500" cy="6.500" r="3" class="s"/><path d="M6.500 13h10M11.500 13v7M11.500 20l-3 8.500M11.500 20l3 8.500M24 4v24M24 4h-4M24 10h-3M24 16h-4M24 22h-3M24 28h-4"/>'];
+function bmiBox(){
+  const h=D.profil.tinggi/100,w=lastW(),b=w/h/h,g=D.profil.sasaran/h/h,X=v=>Math.min(98,Math.max(2,(v-15)/20*100)),lo=18.5*h*h,hi=22.9*h*h;
+  const kepala=`<section class="sec"><div class="kh">${jubin(KMI.bmi)}<h2>BMI</h2></div>`;
+  if(D.profil.hamil)return kepala+'<p class="mute" style="margin-top:12px">BMI tidak sesuai dikira semasa hamil. Kalau awak menyusu, tanya klinik berat yang sesuai.</p></section>';
+  const jauh=Math.abs(X(b)-X(g))>=24;
+  return kepala+`<div class="kt">${kotak('timbang',b.toFixed(1),'sekarang, '+bmiKat(b))}${kotak('bendera',g.toFixed(1),'pada berat sasaran, '+bmiKat(g))}</div>
+<div class="bm" role="img" aria-label="BMI ${b.toFixed(1)}, ${bmiKat(b)}. BMI pada berat sasaran ${g.toFixed(1)}."><div class="bl"><b style="left:${Math.min(92,Math.max(8,X(b)))}%">Kini</b>${jauh?`<span style="left:${Math.min(90,Math.max(10,X(g)))}%">Sasaran</span>`:''}</div>
+<div class="bb"><i></i><i></i><i></i><i></i><u class="g" style="left:${X(g)}%"></u><u style="left:${X(b)}%"></u></div>
+<div class="bn"><span>Kurang</span><span>Normal</span><span>Berlebihan</span><span>Obes</span></div><div class="bl"><span style="left:17.5%">18.5</span><span style="left:40%">23</span><span style="left:62.500%">27.5</span></div></div>
+<p style="margin-top:12px">Berat normal untuk tinggi ${kg(D.profil.tinggi)} cm ialah ${kg(lo)} hingga ${kg(hi)} kg.${b>=23?` Lagi ${kg(w-hi)} kg untuk masuk julat itu.`:''}</p>
+<p class="mute" style="margin-top:6px">Guna had BMI untuk orang Asia. BMI tidak bezakan otot dan lemak, jadi ini panduan kasar sahaja.</p></section>`}
 const kotak=(ik,b,t)=>`<div>${jubin(KMI[ik])}<p><b>${b}</b><span>${t}</span></p></div>`;
 function vMaju(){
   const t=today(),P=plan(D.profil,lastW()),days=Array.from({length:7},(_,i)=>shift(t,i-6)).map(x=>({x,...dayOf(x)})),done=days.filter(d=>d.ate>0);
@@ -603,7 +621,7 @@ ${past.length>=3&&pavg<P.floor*.9&&!P.why.startsWith('BMI')?`<p class="note" sty
 ${capai!=null?`<div class="cap"><div class="hb" role="img" aria-label="${Math.round(capai)}% perjalanan ke sasaran"><i style="width:${capai}%"></i></div><p><span>Mula ${kg(w0)} kg</span><b>${Math.round(capai)}%</b><span>Sasaran ${kg(g)} kg</span></p></div>`:''}
 ${trend()}
 <div style="margin-top:12px">${ws.map(([d,v],i)=>{const z=i?v-ws[i-1][1]:0;return`<button class="row" data-w="${d}"><span style="flex:1">${tarikh(d)}</span>${Math.abs(z)>=.05?`<small>${z<0?'turun':'naik'} ${kg(Math.abs(z))}</small>`:''}<b>${kg(v)} kg</b></button>`}).slice(-8).reverse().join('')}</div>
-${P.weeks?'<p class="mute" style="margin-top:12px">Anggaran guna 7,700 kcal bagi setiap kg. Penurunan sebenar selalunya makin perlahan bila berat turun.</p>':''}</section>`}
+${P.weeks?'<p class="mute" style="margin-top:12px">Anggaran guna 7,700 kcal bagi setiap kg. Penurunan sebenar selalunya makin perlahan bila berat turun.</p>':''}</section>${bmiBox()}`}
 
 // Trend berat: garis penuh = rekod sebenar, garis putus-putus = jangkaan ikut defisit
 const DAY=864e5,dn=x=>Math.round(+at(x)/DAY),nd=n=>{const d=new Date(1970,0,1);d.setDate(d.getDate()+n-dn('1970-01-01'));return iso(d)};
@@ -668,7 +686,7 @@ function readForm(){
   return{p,w,e}}
 function result(){
   const{p,w,e}=readForm(),r=$('res');if(!r)return;if(e){r.innerHTML='';return}
-  const P=plan(p,w),b=P.bmi<18.5?'kurang berat':P.bmi<23?'normal':P.bmi<27.5?'berlebihan berat':'obes';
+  const P=plan(p,w),b=bmiKat(P.bmi);
   r.innerHTML=`<div class="res"><div class="big"><div><b>${fmt(P.target)}</b><span>kcal sehari, sasaran makan</span></div><div><b>${fmt(P.tdee)}</b><span>kcal sehari, tenaga diguna</span></div><div><b>${P.bmi.toFixed(1)}</b><span>BMI, ${b} (had Asia)</span></div></div>
 <p>${P.why||''} ${P.weeks?`Anggaran turun ${(P.deficit*7/7700).toFixed(1)} kg seminggu, kira-kira ${P.weeks} minggu untuk sampai ${kg(p.sasaran)} kg.`:''}</p></div>`}
 
