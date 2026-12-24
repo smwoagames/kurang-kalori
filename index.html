@@ -20,6 +20,8 @@
 :root[data-tema=purple]{--bg:light-dark(#f0ebfb,#161226);--m1:light-dark(#cdbbf7,#4b3391);--m2:light-dark(#f6cde6,#6b2d5c);--m3:light-dark(#c3d6fb,#22406f);--blue:light-dark(#5f3ea8,#c9b2ff);--x:light-dark(#5f3ea8,#c9b2ff);--g1:#7a55c7;--g2:#6341ad;--g3:#472c82;--fill:#6341ad;--btn:#6341ad;--sheet:light-dark(#f8f5fdf2,#211a37f2);--solid:light-dark(#fff,#2d2449);--nav:light-dark(#ffffffb8,#2a2145c4);--pil:light-dark(#6341ad20,#ffffff24);--shade:light-dark(#3d2b6b1f,#0006)}
 :root[data-tema=yellow]{--bg:light-dark(#fdf6df,#1c180c);--m1:light-dark(#ffe28a,#6e5312);--m2:light-dark(#ffd3ad,#6b3a20);--m3:light-dark(#e3f0bb,#3d4a1c);--blue:light-dark(#7a5604,#ffd96b);--x:light-dark(#7a5604,#ffd96b);--gt:#3a2c02;--g1:#ffdb6b;--g2:#f4c33a;--r1:#96690a;--g3:#5e4103;--fill:#7f5806;--btn:#7f5806;--sheet:light-dark(#fffaebf2,#2a2412f2);--solid:light-dark(#fff,#38301a);--nav:light-dark(#ffffffb8,#352d18c4);--pil:light-dark(#d9a41240,#ffffff24);--shade:light-dark(#6b52141f,#0006)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Soft white sentiasa cerah, walaupun telefon dalam mod gelap */
+:root[data-tema=white],:root[data-tema=white][data-theme]{color-scheme:light;--bg:#f7f7f5;--m1:#eceff1;--m2:#f6efe9;--m3:#edf0ea;--glass:#ffffffd9;--edge:#1f2d3314;--soft:#1f2d3309;--blue:#33505c;--x:#33505c;--g1:#46606b;--g2:#354b55;--g3:#263840;--fill:#354b55;--btn:#354b55;--sheet:#fdfdfcf7;--solid:#fff;--nav:#ffffffe0;--pil:#33505c1c;--shade:#1f2d3314}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{height:100%}
@@ -104,7 +106,7 @@ button.txt{white-space:nowrap}.sug{margin-top:14px;border-top:1px solid var(--li
 .kh{display:flex;align-items:center;gap:12px}
 .kt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.kt>div{display:flex;gap:10px;align-items:flex-start;padding:12px 10px;border-radius:18px;background:var(--soft);border:1px solid var(--edge)}.kt b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}.kt span{display:block;font-size:13px;line-height:1.25;color:var(--mute);margin-top:3px}.kt .xi{width:36px;height:36px;border-radius:12px}.kt svg{width:24px;height:24px}
 @media(min-width:680px){.kt{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.tms button{display:grid;justify-items:center;gap:6px;padding:10px 2px;font-size:13px;line-height:1.2}.tms i{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.tms [aria-pressed=true]{box-shadow:0 0 0 2px var(--blue)}
+.tms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}.tms button{display:grid;align-content:start;justify-items:center;gap:6px;padding:10px 2px;font-size:13px;line-height:1.2}.tms i{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.tms [aria-pressed=true]{box-shadow:0 0 0 2px var(--blue)}
 .ml{width:100%;border-collapse:collapse;margin-top:8px}.ml td{padding:9px 2px;border-bottom:1px solid var(--line)}.ml td:first-child{font-weight:700;white-space:nowrap}.ml td:last-child{white-space:nowrap;text-align:right;color:var(--mute);font-size:14px}
 .bm{margin-top:14px;font-size:13px}.bl{position:relative;height:20px}.bl>*{position:absolute;transform:translateX(-50%);white-space:nowrap}.bl span{color:var(--mute)}
 .bb{position:relative;display:grid;grid-template-columns:3.5fr 4.5fr 4.5fr 7.5fr;gap:3px;margin:4px 0}.bb i{height:16px;background:#4a9fd0}.bb i:nth-child(1){border-radius:9px 0 0 9px}.bb i:nth-child(2){background:#3aa95c}.bb i:nth-child(3){background:#e0a52c}.bb i:nth-child(4){background:#d2505f;border-radius:0 9px 9px 0}
@@ -476,7 +478,7 @@ function hero(){
   $('hero').innerHTML=`<div class="w"><div class="top">${isNew?'<span></span>':`<button data-tab="profil" aria-label="Profil saya">${IC.orang.replace('<svg','<svg width="28"')}</button>`}${LOGO}<span></span></div>${ui.tab==='utama'?`<div class="pills"><button data-tab="profil">${(x=>x?`Defisit ${fmt(Math.round(x/10)*10)} kcal`:'Kekal berat')(plan(D.profil,lastW()).deficit)}</button><button data-now="1">${tarikh(today())}</button></div>`:''}</div>`}
 
 // Tema: [nama, latar cerah, warna jubin, bar status cerah, bar status gelap]
-const TEMA={hijau:['Hijau','#e3eeed','#8fd9cf','#c9e6e2','#0f3a39'],pink:['Soft pink','#fbeaf1','#f9bcd3','#fad5e3','#3f1a2c'],purple:['Soft purple','#f0ebfb','#cdbbf7','#dfd4fa','#291f4d'],yellow:['Soft yellow','#fdf6df','#ffe28a','#feeeb8','#3a2e10']},LT='pinggan-tema';
+const TEMA={hijau:['Hijau','#e3eeed','#8fd9cf','#c9e6e2','#0f3a39'],pink:['Soft pink','#fbeaf1','#f9bcd3','#fad5e3','#3f1a2c'],purple:['Soft purple','#f0ebfb','#cdbbf7','#dfd4fa','#291f4d'],yellow:['Soft yellow','#fdf6df','#ffe28a','#feeeb8','#3a2e10'],white:['Soft white','#f7f7f5','#fafaf8','#f3f4f3','#f3f4f3']},LT='pinggan-tema';
 function tema(k){
   if(!Object.hasOwn(TEMA,k))k='hijau';const r=document.documentElement;if(r.dataset.tema===k)return;r.dataset.tema=k;
   document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=TEMA[k][/dark/.test(m.media)?4:3]);try{localStorage.setItem(LT,k)}catch{}
