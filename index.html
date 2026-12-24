@@ -14,12 +14,17 @@
 --p:light-dark(#c02c83,#ff8fd0);--c:light-dark(#a8461f,#ffa37d);--f:light-dark(#c08a12,#ffd166);--ft:light-dark(#7a5604,#ffd166);--kal:light-dark(#10272a,#f1f7f6);
 --gr:light-dark(#0b6f86,#6fd6ee);--gu:light-dark(#6a45b5,#c7b0ff);--sr:light-dark(#2a7540,#84dd9b);
 --s:var(--f);--t:light-dark(#c4344a,#ff8794);--m:var(--c);--k:light-dark(#2f8a4b,#74d08d);--x:light-dark(#0c6b64,#6fdccf)}
+/* Warna tema: aksen, butang (g1,g2) dan tiga cahaya latar */
+:root{--gt:#fff;--g1:#168379;--g2:#0f7068;--g3:#0b5650;--m1:light-dark(#8fd9cf,#17766f);--m2:light-dark(#ffcdb0,#7d3a2e);--m3:light-dark(#ffe3a1,#5e4a1c);--nav:light-dark(#ffffffb8,#1b3235c4);--pil:light-dark(#0f706820,#ffffff24)}
+:root[data-tema=pink]{--bg:light-dark(#fbeaf1,#1f1219);--m1:light-dark(#f9bcd3,#7d2a52);--m2:light-dark(#ffdccb,#6b3a2e);--m3:light-dark(#e6cff7,#44245e);--blue:light-dark(#a02f65,#ff9cc6);--x:light-dark(#a02f65,#ff9cc6);--g1:#c2457f;--g2:#a83569;--g3:#7f2450;--fill:#a83569;--btn:#a83569;--sheet:light-dark(#fdf5f8f2,#2b1a23f2);--solid:light-dark(#fff,#3a2430);--nav:light-dark(#ffffffb8,#38212cc4);--pil:light-dark(#a8356920,#ffffff24);--shade:light-dark(#6b2b481f,#0006)}
+:root[data-tema=purple]{--bg:light-dark(#f0ebfb,#161226);--m1:light-dark(#cdbbf7,#4b3391);--m2:light-dark(#f6cde6,#6b2d5c);--m3:light-dark(#c3d6fb,#22406f);--blue:light-dark(#5f3ea8,#c9b2ff);--x:light-dark(#5f3ea8,#c9b2ff);--g1:#7a55c7;--g2:#6341ad;--g3:#472c82;--fill:#6341ad;--btn:#6341ad;--sheet:light-dark(#f8f5fdf2,#211a37f2);--solid:light-dark(#fff,#2d2449);--nav:light-dark(#ffffffb8,#2a2145c4);--pil:light-dark(#6341ad20,#ffffff24);--shade:light-dark(#3d2b6b1f,#0006)}
+:root[data-tema=yellow]{--bg:light-dark(#fdf6df,#1c180c);--m1:light-dark(#ffe28a,#6e5312);--m2:light-dark(#ffd3ad,#6b3a20);--m3:light-dark(#e3f0bb,#3d4a1c);--blue:light-dark(#7a5604,#ffd96b);--x:light-dark(#7a5604,#ffd96b);--gt:#3a2c02;--g1:#ffdb6b;--g2:#f4c33a;--r1:#96690a;--g3:#5e4103;--fill:#7f5806;--btn:#7f5806;--sheet:light-dark(#fffaebf2,#2a2412f2);--solid:light-dark(#fff,#38301a);--nav:light-dark(#ffffffb8,#352d18c4);--pil:light-dark(#d9a41240,#ffffff24);--shade:light-dark(#6b52141f,#0006)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{height:100%}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.01em;word-spacing:.08em;overflow-x:clip;padding-bottom:100px;font-variant-numeric:tabular-nums}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70vmax 60vmax at 105% -5%,light-dark(#8fd9cf,#17766f),transparent 70%),radial-gradient(60vmax 55vmax at -15% 45%,light-dark(#ffcdb0,#7d3a2e),transparent 70%),radial-gradient(60vmax 50vmax at 90% 105%,light-dark(#ffe3a1,#5e4a1c),transparent 70%),var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(70vmax 60vmax at 105% -5%,var(--m1),transparent 70%),radial-gradient(60vmax 55vmax at -15% 45%,var(--m2),transparent 70%),radial-gradient(60vmax 50vmax at 90% 105%,var(--m3),transparent 70%),var(--bg)}
 h1,h2,h3,.num{line-height:1.2;margin:0;font-weight:700;letter-spacing:-.02em}
 h2{font-size:21px}h3{font-size:17px}p{margin:0}
 .w{max-width:900px;margin:auto;padding-inline:14px}
@@ -27,13 +32,13 @@ h2{font-size:21px}h3{font-size:17px}p{margin:0}
 button,input,select{font:inherit;letter-spacing:inherit;color:inherit}
 button{min-height:44px;border:1px solid var(--edge);border-radius:14px;background:var(--soft);padding:8px 16px;font-weight:600;cursor:pointer}
 button:active{transform:scale(.98)}
-button.go{background:linear-gradient(#168379,#0f7068);border-color:#ffffff30;color:#fff}
+button.go{background:linear-gradient(var(--g1),var(--g2));border-color:#ffffff30;color:var(--gt)}
 button.txt{background:none;border:0;color:var(--red);padding-inline:8px}
 :focus-visible{outline:3px solid var(--x);outline-offset:2px}
 input,select{width:100%;min-height:48px;font-size:16px;border:1px solid light-dark(#10272a40,#ffffff40);border-radius:14px;background:light-dark(#ffffffb3,#ffffff12);padding:8px 12px}
 option{background:var(--solid);color:var(--ink)}
 input[type=checkbox]{-webkit-appearance:none;appearance:none;width:26px;min-height:26px;height:26px;flex:none;padding:0;border-radius:8px;border-width:1.5px;cursor:pointer}
-input[type=checkbox]:checked{border-color:#ffffff59;background:#0f7068 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/20px no-repeat}
+input[type=checkbox]:checked{border-color:#ffffff59;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/20px no-repeat}
 label{display:block;font-weight:600;font-size:15px}label>input,label>select{margin-top:4px;font-weight:400}
 label.ck{display:flex;gap:10px;align-items:center;min-height:44px}label.ck>input{margin:0}
 small,.mute{color:var(--mute);font-size:14px;font-weight:400}
@@ -91,7 +96,7 @@ main{padding-block:2px 32px}
 .row small{display:block}.row b{white-space:nowrap}
 @media(hover:hover){button.row:hover{background:var(--soft)}}
 button.txt{white-space:nowrap}.sug{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}.sug .txt{color:var(--blue)}
-.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;margin-top:8px;border-radius:16px}.opt span{flex:1}.opt b{display:block;font-size:15px;line-height:1.35}.opt small{display:block;margin-top:2px}.opt i{font-style:normal;font-size:14px;color:#fff;background:var(--fill);border-radius:99px;padding:6px 14px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;margin-top:8px;border-radius:16px}.opt span{flex:1}.opt b{display:block;font-size:15px;line-height:1.35}.opt small{display:block;margin-top:2px}.opt i{font-style:normal;font-size:14px;color:var(--gt);background:var(--g2);border-radius:99px;padding:6px 14px}
 .opt .good{color:var(--sr)}.opt .bad{color:var(--red)}
 .add{margin-top:12px;width:100%}
 .xi{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 1px 0 #ffffff40}.xi svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}.xi .s{fill:#fff;stroke:none}
@@ -99,11 +104,13 @@ button.txt{white-space:nowrap}.sug{margin-top:14px;border-top:1px solid var(--li
 .kh{display:flex;align-items:center;gap:12px}
 .kt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.kt>div{display:flex;gap:10px;align-items:flex-start;padding:12px 10px;border-radius:18px;background:var(--soft);border:1px solid var(--edge)}.kt b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}.kt span{display:block;font-size:13px;line-height:1.25;color:var(--mute);margin-top:3px}.kt .xi{width:36px;height:36px;border-radius:12px}.kt svg{width:24px;height:24px}
 @media(min-width:680px){.kt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.tms button{display:grid;justify-items:center;gap:6px;padding:10px 2px;font-size:13px;line-height:1.2}.tms i{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}.tms [aria-pressed=true]{box-shadow:0 0 0 2px var(--blue)}
+.ml{width:100%;border-collapse:collapse;margin-top:8px}.ml td{padding:9px 2px;border-bottom:1px solid var(--line)}.ml td:first-child{font-weight:700;white-space:nowrap}.ml td:last-child{white-space:nowrap;text-align:right;color:var(--mute);font-size:14px}
 .bm{margin-top:14px;font-size:13px}.bl{position:relative;height:20px}.bl>*{position:absolute;transform:translateX(-50%);white-space:nowrap}.bl span{color:var(--mute)}
 .bb{position:relative;display:grid;grid-template-columns:3.5fr 4.5fr 4.5fr 7.5fr;gap:3px;margin:4px 0}.bb i{height:16px;background:#4a9fd0}.bb i:nth-child(1){border-radius:9px 0 0 9px}.bb i:nth-child(2){background:#3aa95c}.bb i:nth-child(3){background:#e0a52c}.bb i:nth-child(4){background:#d2505f;border-radius:0 9px 9px 0}
 .bb u{position:absolute;top:50%;width:24px;height:24px;margin:-12px;border-radius:50%;background:#fff;border:6px solid #10272a;box-shadow:0 0 0 2px #fff}.bb .g{width:18px;height:18px;margin:-9px;border-width:2px;background:#fff}
 .bn{display:grid;grid-template-columns:3.5fr 4.5fr 4.5fr 7.5fr;gap:3px;text-align:center;font-weight:600;margin-top:8px}
-.cap{margin-top:16px}.cap .hb{max-width:none;margin:0;height:14px;border-radius:9px;background:var(--track);overflow:hidden}.cap .hb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#168379,#3aa95c)}.cap p{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}.cap b{color:var(--ink);font-size:15px}
+.cap{margin-top:16px}.cap .hb{max-width:none;margin:0;height:14px;border-radius:9px;background:var(--track);overflow:hidden}.cap .hb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--g1),#3aa95c)}.cap p{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}.cap b{color:var(--ink);font-size:15px}
 .pick [data-ex]{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;line-height:1.2;border-radius:18px}
 .rw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.rw .row{flex:1;border:0}.rm{flex:none;width:44px;padding:0;margin-right:-8px;background:none;border:0;color:var(--mute);display:grid;place-items:center}.rm svg{width:21px;height:21px}
 .nt{display:grid;gap:8px;padding:14px 0 4px}.nt .row{border-bottom:1px solid var(--line)}.nt h3{font-size:15px}.nt a{color:var(--blue)}.net{width:100%;margin-top:12px}
@@ -120,19 +127,19 @@ button.txt{white-space:nowrap}.sug{margin-top:14px;border-top:1px solid var(--li
 .wcb{height:230px;margin-top:8px}#wc{display:block;width:100%;height:100%}.trt{margin-top:6px}
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;border-radius:99px;background:var(--track);padding:3px;margin-top:12px}.seg button{min-height:38px;border:0;border-radius:99px;background:none;font-size:14px;padding:0 14px;white-space:nowrap}.seg [aria-pressed=true]{background:light-dark(#fff,#ffffff33)}
 .tr{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 6px}.tr>*{flex:none}.tr .wcb{flex:1;min-height:0}.tr .seg{align-self:center;margin-top:8px}.tr .trt{text-align:center;padding-bottom:4px}
-.trh{display:flex;justify-content:space-between;align-items:center;gap:10px}.trh .go{white-space:nowrap}.trh b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.03em}.trh span{font-size:14px;color:var(--mute)}
+.trh{display:flex;justify-content:space-between;align-items:center;gap:10px}.trh .go{white-space:nowrap;flex:none}.trh b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.03em}.trh span{font-size:14px;color:var(--mute)}
 @media(max-height:680px){.tr .trt{display:none}}
 #wc text{font:13px "Plus Jakarta Sans",sans-serif;fill:var(--mute)}
 .wk{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}.wk th{font-size:13px;font-weight:600;color:var(--mute);padding:4px 0}.wk tbody th span{display:flex;align-items:center;gap:6px}.wk th:first-child{width:82px;text-align:left;color:var(--ink);font-size:14px}.wk td{padding:2px;text-align:center}.wk i{display:grid;place-items:center;height:30px;border-radius:9px;background:var(--track);font-style:normal;font-weight:700;font-size:13px;color:var(--mute)}.wk .ok{background:light-dark(#c9ead2,#1f5a37);color:light-dark(#1e5e30,#b5efc5)}.wk .no{background:#c62f42;color:#fff}
 
 form.two,.two{display:grid;gap:14px 20px;grid-template-columns:minmax(0,1fr)}
 .glass{padding:18px 16px}
-.res{background:linear-gradient(140deg,#168379,#0b5650);border:1px solid #ffffff38;color:#fff;border-radius:24px;padding:18px;margin:14px 0}.res .big{margin:0}.res .big b{font-size:36px}.res .big span,.res p{color:#fff}.res p{margin-top:10px;max-width:62ch}
+.res{background:linear-gradient(140deg,var(--r1,var(--g1)),var(--g3));border:1px solid #ffffff38;color:#fff;border-radius:24px;padding:18px;margin:14px 0}.res .big{margin:0}.res .big b{font-size:36px}.res .big span,.res p{color:#fff}.res p{margin-top:10px;max-width:62ch}
 
 nav{position:fixed;inset:auto 0 0;z-index:5;padding:0 12px 12px;pointer-events:none}
-nav .w{pointer-events:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;max-width:560px;border-radius:24px;background:light-dark(#ffffffb8,#1b3235c4);border:1px solid var(--edge);box-shadow:0 10px 30px var(--shade);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6)}
+nav .w{pointer-events:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;max-width:560px;border-radius:24px;background:var(--nav);border:1px solid var(--edge);box-shadow:0 10px 30px var(--shade);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6)}
 nav svg{width:23px;height:23px;display:block;margin:0 auto 2px}
-nav button{background:none;border:0;border-radius:19px;color:var(--mute);padding:6px 0;font-size:13px;line-height:1.2;letter-spacing:-.03em;min-height:54px}nav button[aria-current=page]{background:light-dark(#0f706820,#ffffff24);color:var(--blue)}
+nav button{background:none;border:0;border-radius:19px;color:var(--mute);padding:6px 0;font-size:13px;line-height:1.2;letter-spacing:-.03em;min-height:54px}nav button[aria-current=page]{background:var(--pil);color:var(--blue)}
 
 dialog{border:1px solid var(--edge);padding:0;background:var(--sheet);color:var(--ink);width:min(100%,540px);max-width:100%;max-height:92%;border-radius:28px;overflow:hidden;-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
 dialog[open]{display:flex;flex-direction:column}
@@ -142,7 +149,7 @@ dialog::backdrop{background:#04100f80}
 .dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;gap:8px}
 .db{padding:4px 16px 16px;overflow-y:auto;flex:1;display:grid;grid-auto-rows:max-content;gap:14px;align-content:start}
 .df{max-height:72%;overflow-y:auto;flex:none;padding:12px 16px 16px;border-top:1px solid var(--line);display:grid;gap:10px;background:var(--soft)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none}.chips button{flex:none;padding-inline:14px;border-radius:99px}.chips [aria-pressed=true]{background:var(--fill);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none}.chips button{flex:none;padding-inline:14px;border-radius:99px}.chips [aria-pressed=true]{background:var(--g2);color:var(--gt)}
 .q{display:flex;align-items:center;gap:8px}.q button{width:48px;padding:0;font-size:22px}.q output{min-width:56px;text-align:center;font-weight:700}.q .go{flex:1;width:auto;font-size:16px;padding-inline:8px}
 .ps{display:grid;gap:10px}.err:empty,#pw:empty{display:none}.ps .seg{display:grid;grid-template-columns:repeat(3,1fr);margin:0}.ps .seg button{min-height:44px;font-size:15px}.ps .q{justify-content:space-between}.ps .q>div{display:flex;align-items:center;gap:6px}.ps .q output{min-width:44px}
 .ps label{display:flex;align-items:center;gap:8px;font-size:16px}.ps label input{width:88px;margin:0;text-align:right;font-weight:600}.ps .go{width:100%}.ps .go:disabled{opacity:.5;cursor:default}
@@ -326,8 +333,23 @@ function plan(p,w){
   else if(p.defisit>=1000)why='Ini kadar paling tinggi. Kalau awak rasa pening, lemah atau terlalu lapar, tukar ke kadar lebih perlahan.';
   target=Math.round(target/10)*10;
   const deficit=Math.max(0,Math.round(tdee-target)),d=deficit<50?0:deficit;
-  return{bmr,tdee,bmi,floor,target,deficit:d,why,weeks:d&&p.sasaran<w?Math.ceil((w-p.sasaran)*7700/d/7):0};
+  return{bmr,tdee,bmi,floor,target,deficit:d,why};
 }
+// Jangkaan hari demi hari. Bila berat turun, keperluan tenaga turut turun (formula di atas), dan badan
+// berjimat lagi kira-kira 14% daripada kalori yang dikurangkan (Hall dkk., Lancet 2011). f = berapa rapat sasaran diikut.
+const JIMAT=.14,MAKS=1095,simC={};
+function sim(p,w,f){
+  const key=[p.jantina,p.lahir,p.tinggi,p.sasaran,p.aktiviti,p.defisit,!!p.hamil,w,f].join();if(simC[key])return simC[key];
+  const pts=[w];let x=w;while(x>p.sasaran&&pts.length<=MAKS){const d=plan(p,x).deficit*(1-JIMAT)*f/7700;if(d<.004)break;x=Math.max(p.sasaran,x-d);pts.push(x)}
+  return simC[key]={pts,sampai:pts.length>1&&x<=p.sasaran?pts.length-1:null};
+}
+// Julat: ikut sasaran sepenuhnya hingga tersasar suku. Lepas dua minggu rekod, ikut kadar sebenar awak.
+function jangka(p,w,kadar){
+  const r=sim(p,w,1).pts;if(r.length<2)return null;const f=kadar!=null&&kadar<-.05?Math.min(1.15,Math.max(.4,-kadar/7/(r[0]-r[1]))):0;
+  const[a,b,c]=f?[f*1.1,f,f*.8]:[1,.875,.75];return{ikut:!!f,belum:kadar!=null&&!f,cepat:sim(p,w,a),tengah:sim(p,w,b),lambat:sim(p,w,c),kadar:(r[0]-r[1])*(f||.875)*7};
+}
+const mgg=j=>{if(!j)return'';const a=j.cepat.sampai,b=j.lambat.sampai,m=x=>Math.ceil(x/7);return a==null?'':b==null?`sekurang-kurangnya ${m(a)} minggu`:m(a)===m(b)?m(a)+' minggu':`${m(a)} hingga ${m(b)} minggu`};
+const jangkaKini=()=>jangka(D.profil,lastW(),weights().length>2?pace(14):null);
 // Had BMI untuk orang Asia
 const bmiKat=b=>b<18.5?'kurang berat':b<23?'normal':b<27.5?'berlebihan berat':'obes';
 const burn=(met,min,w)=>Math.round((met-1)*w*min/60); // tolak tenaga rehat supaya tidak dikira dua kali
@@ -365,7 +387,7 @@ function bersih(x){
   if(!/^[pl]$/.test(p.jantina)||!angka(p.lahir,1900,new Date().getFullYear()-18)||!angka(p.tinggi,120,230)||!angka(p.sasaran,30,300)||!angka(p.aktiviti,1,2.5)||!angka(p.defisit,0,1000)||p.sasaran<18.5*(p.tinggi/100)**2-.1)return null;
   const berat=bersihSenarai(obj(x.berat).items,TK,v=>{v=obj(v);return angka(v.kg,30,300)?{kg:v.kg,del:!!v.del}:v.del?{del:true}:null});
   if(!Object.values(berat).some(v=>!v.del))return null;
-  return{profil:{jantina:p.jantina,lahir:p.lahir,tinggi:p.tinggi,sasaran:p.sasaran,aktiviti:p.aktiviti,defisit:p.defisit,hamil:!!p.hamil},berat:{items:berat},
+  return{profil:{jantina:p.jantina,lahir:p.lahir,tinggi:p.tinggi,sasaran:p.sasaran,aktiviti:p.aktiviti,defisit:p.defisit,hamil:!!p.hamil,...(Object.hasOwn(TEMA,p.tema)?{tema:p.tema}:{})},berat:{items:berat},
     makanan:{items:bersihSenarai(obj(x.makanan).items,ID,v=>{const r=bersihItem(v);return r.del||r.n&&r.k!=null?r:null})},
     log:bersihSenarai(x.log,TK,d=>{d=obj(d);const r={items:bersihSenarai(d.items,ID,v=>{const r=bersihItem(v);return r.n&&r.m&&r.k!=null?r:null})};
       if(TK.test(d.date))r.date=d.date;if(angka(d.target,0,1e4))r.target=d.target;if(angka(d.air,0,30))r.air=d.air;if(angka(d.langkah,0,1e5))r.langkah=d.langkah;return r})};
@@ -453,12 +475,20 @@ function hero(){
   const isNew=!D.profil||!lastW();
   $('hero').innerHTML=`<div class="w"><div class="top">${isNew?'<span></span>':`<button data-tab="profil" aria-label="Profil saya">${IC.orang.replace('<svg','<svg width="28"')}</button>`}${LOGO}<span></span></div>${ui.tab==='utama'?`<div class="pills"><button data-tab="profil">${(x=>x?`Defisit ${fmt(Math.round(x/10)*10)} kcal`:'Kekal berat')(plan(D.profil,lastW()).deficit)}</button><button data-now="1">${tarikh(today())}</button></div>`:''}</div>`}
 
+// Tema: [nama, latar cerah, warna jubin, bar status cerah, bar status gelap]
+const TEMA={hijau:['Hijau','#e3eeed','#8fd9cf','#c9e6e2','#0f3a39'],pink:['Soft pink','#fbeaf1','#f9bcd3','#fad5e3','#3f1a2c'],purple:['Soft purple','#f0ebfb','#cdbbf7','#dfd4fa','#291f4d'],yellow:['Soft yellow','#fdf6df','#ffe28a','#feeeb8','#3a2e10']},LT='pinggan-tema';
+function tema(k){
+  if(!Object.hasOwn(TEMA,k))k='hijau';const r=document.documentElement;if(r.dataset.tema===k)return;r.dataset.tema=k;
+  document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=TEMA[k][/dark/.test(m.media)?4:3]);try{localStorage.setItem(LT,k)}catch{}
+}
+try{tema(localStorage.getItem(LT))}catch{tema()}
+const temaBox=()=>`<div class="glass" style="margin-top:22px"><h3>Warna apps</h3><div class="tms">${Object.entries(TEMA).map(([k,[n,,c]])=>`<button type="button" data-tema="${k}" aria-pressed="${(D.profil.tema||'hijau')===k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>`;
 const PANELS=[['air','Air'],['makro','Makro'],['langkah','Langkah'],['berat','Berat'],['maju','Kemajuan']];
 function panel(d){
   const L=D.log[cur()]||{},P=plan(D.profil,lastW());
   if(ui.panel==='air'){const n=L.air||0;return`<div class="track"><b>${n} / 8 gelas</b><span class="mute">${fmt(n*250)} ml, segelas 250 ml</span><div class="gl">${Array.from({length:Math.max(8,n)},(_,i)=>`<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M4 4h22l-3 32H7z" fill="${i<n?'#3f9fe0':'var(--track)'}"/><path d="M4 4h22l-.700 7H4.700z" fill="${i<n?'#cfe9fb':'var(--track)'}"/></svg>`).join('')}</div><div class="q"><button data-air="-1" aria-label="Kurang segelas" ${n?'':'disabled'}>−</button><button class="go" data-air="1" style="flex:0 1 220px">Tambah segelas</button></div></div>`}
   if(ui.panel==='langkah'){const n=L.langkah||0;return`<div class="track"><b>${fmt(n)}</b><span class="mute">daripada 8,000 langkah</span><div class="hb"><i style="width:${Math.min(100,n/80)}%"></i></div><button class="go" data-step="1">${n?'Ubah langkah':'Isi langkah'}</button><p class="mute" style="margin:12px auto 0;max-width:46ch">Salin angka daripada telefon atau jam. Langkah tidak tambah baki kalori, sebab sasaran awak sudah kira pergerakan harian.</p></div>`}
-  if(ui.panel==='berat')return`<div class="tr"><div class="trh"><div><b>${kg(lastW())} kg</b><span>sasaran ${kg(D.profil.sasaran)} kg${P.weeks?`, ${P.weeks} minggu lagi`:''}</span></div><button class="go" data-w="1">Catat berat</button></div>${trend()}</div>`
+  if(ui.panel==='berat')return`<div class="tr"><div class="trh"><div><b>${kg(lastW())} kg</b><span>sasaran ${kg(D.profil.sasaran)} kg${(m=>m?`, ${m} lagi`:'')(mgg(jangkaKini()))}</span></div><button class="go" data-w="1">Catat berat</button></div>${trend()}</div>`
   const g=goals(D.profil,d.target+d.burn),m=macros(d.items);
   return`<div class="snap pg" id="pg" data-keep tabindex="0" aria-label="Makro dan ringkasan"><div><div class="rings">${ring('Protein',m.p,g.p,'var(--p)','g',undefined,0)}${ring('Karbo',m.c,g.c,'var(--c)','g',undefined,2)}${ring('Lemak',m.f,g.f,'var(--f)','g','var(--ft)',2)}${ring('Kalori',d.ate,d.target+d.burn,'var(--kal)','',undefined,2)}</div>
 <div class="rings r3">${ring('Garam',m.gr,HAD.gr,'var(--gr)','g',undefined,1)}${ring('Gula',m.gu,HAD.gu,'var(--gu)','g',undefined,1)}${ring('Serat',m.sr,HAD.sr,'var(--sr)','g',undefined,0)}</div></div>
@@ -609,6 +639,7 @@ function vMaju(){
   const t=today(),P=plan(D.profil,lastW()),days=Array.from({length:7},(_,i)=>shift(t,i-6)).map(x=>({x,...dayOf(x)})),done=days.filter(d=>d.ate>0);
   const max=Math.max(...days.map(d=>Math.max(d.ate,d.target+d.burn)))*1.05,avg=done.length?done.reduce((a,d)=>a+d.ate,0)/done.length:0;
   const ws=weights(),w0=ws[0][1],w1=lastW(),past=done.filter(d=>d.x<t),pavg=past.length?past.reduce((a,d)=>a+d.ate,0)/past.length:0;
+  const J=jangkaKini();
   const sen=days.flatMap(d=>d.items.filter(i=>i.m==='x')),minit=sen.reduce((a,i)=>a+(parseInt(i.u)||0),0),g=D.profil.sasaran,capai=w0>g?Math.min(100,Math.max(0,(w0-w1)/(w0-g)*100)):null;
   return`<section class="sec"><div class="kh">${jubin(KMI.makan)}<h2>7 hari ini</h2></div>
 <div class="kt">${kotak('api',done.length?fmt(avg):'–',`purata kcal, ${done.length} hari direkod`)}${kotak('sasar',done.length?`${done.filter(d=>d.left>=0).length}/${done.length}`:'–','hari dalam sasaran')}${kotak('jam',fmt(minit),'minit senaman')}${kotak('kilat',fmt(sen.reduce((a,i)=>a+i.k,0)),'kcal dibakar senaman')}</div>${done.length?'':'<p class="mute" style="margin-top:12px">Belum ada makanan direkod minggu ini. Bar akan muncul lepas rekod pertama.</p>'}
@@ -617,36 +648,46 @@ function vMaju(){
 ${done.length?`<div class="kh" style="margin-top:26px">${jubin(KMI.awas)}<h3>Hari yang terlebih</h3></div><table class="wk"><thead><tr><th></th>${days.map(d=>`<th scope="col">${d.x===t?'Kini':HARI[at(d.x).getDay()].slice(0,3)}</th>`).join('')}</tr></thead><tbody>${status(days[0]).map((n,j)=>`<tr><th scope="row"><span>${jubin(KMI[n.k],'xs')}${n.t}</span></th>${days.map(d=>{const x=status(d)[j];return`<td>${d.items.some(i=>i.m!=='x')?x.over?`<i class="no" aria-label="Lebih ${fmt(x.a-x.h)}">!</i>`:'<i class="ok" aria-label="Dalam had">✓</i>':'<i aria-label="Tiada rekod">–</i>'}</td>`}).join('')}</tr>`).join('')}</tbody></table><p class="mute" style="margin-top:8px">Merah bermaksud lebih had pada hari itu.</p>`:''}
 ${past.length>=3&&pavg<P.floor*.9&&!P.why.startsWith('BMI')?`<p class="note" style="margin:16px 0 0">Purata awak ${fmt(pavg)} kcal sehari, bawah had ${fmt(P.floor)}. Kalau semua makanan sudah direkod, itu terlalu rendah. Makan lebih sedikit, atau jumpa pegawai dietetik.</p>`:''}</section>
 <section class="sec"><div class="sh"><div class="kh">${jubin(KMI.timbang)}<h2>Berat</h2></div><button class="go" data-w="1">Catat berat</button></div>
-<div class="kt">${kotak('timbang',kg(w1)+' kg','terkini')}${kotak('bendera',kg(g)+' kg','sasaran'+(P.weeks?`, ${P.weeks} minggu lagi`:''))}${ws.length>1?kotak(w1>w0?'naik':'turun',`${w1>w0?'+':w1<w0?'−':''}${kg(Math.abs(w1-w0))} kg`,'sejak '+pendek(ws[0][0])):''}${ws.length>1&&w1>g?kotak('sasar',kg(w1-g)+' kg','lagi ke sasaran'):''}</div>
+<div class="kt">${kotak('timbang',kg(w1)+' kg','terkini')}${kotak('bendera',kg(g)+' kg','sasaran'+(J&&mgg(J)?`, ${mgg(J)} lagi`:''))}${ws.length>1?kotak(w1>w0?'naik':'turun',`${w1>w0?'+':w1<w0?'−':''}${kg(Math.abs(w1-w0))} kg`,'sejak '+pendek(ws[0][0])):''}${ws.length>1&&w1>g?kotak('sasar',kg(w1-g)+' kg','lagi ke sasaran'):''}</div>
 ${capai!=null?`<div class="cap"><div class="hb" role="img" aria-label="${Math.round(capai)}% perjalanan ke sasaran"><i style="width:${capai}%"></i></div><p><span>Mula ${kg(w0)} kg</span><b>${Math.round(capai)}%</b><span>Sasaran ${kg(g)} kg</span></p></div>`:''}
 ${trend()}
 <div style="margin-top:12px">${ws.map(([d,v],i)=>{const z=i?v-ws[i-1][1]:0;return`<button class="row" data-w="${d}"><span style="flex:1">${tarikh(d)}</span>${Math.abs(z)>=.05?`<small>${z<0?'turun':'naik'} ${kg(Math.abs(z))}</small>`:''}<b>${kg(v)} kg</b></button>`}).slice(-8).reverse().join('')}</div>
-${P.weeks?'<p class="mute" style="margin-top:12px">Anggaran guna 7,700 kcal bagi setiap kg. Penurunan sebenar selalunya makin perlahan bila berat turun.</p>':''}</section>${bmiBox()}`}
+${batu(J)}</section>${bmiBox()}`}
 
 // Trend berat: garis penuh = rekod sebenar, garis putus-putus = jangkaan ikut defisit
 const DAY=864e5,dn=x=>Math.round(+at(x)/DAY),nd=n=>{const d=new Date(1970,0,1);d.setDate(d.getDate()+n-dn('1970-01-01'));return iso(d)};
 const trMode=()=>ui.tr||(weights().length<3?'all':'4w');
-function pace(){ // kg seminggu daripada rekod 28 hari terakhir (garis lurus terbaik)
-  const w=weights(),e=dn(w.at(-1)[0]),a=w.filter(x=>dn(x[0])>=e-28).map(x=>[dn(x[0]),x[1]]);if(a.length<2||a.at(-1)[0]-a[0][0]<6)return null;
+function pace(min=6){ // kg seminggu daripada rekod 28 hari terakhir (garis lurus terbaik)
+  const w=weights(),e=dn(w.at(-1)[0]),a=w.filter(x=>dn(x[0])>=e-28).map(x=>[dn(x[0]),x[1]]);if(a.length<2||a.at(-1)[0]-a[0][0]<min)return null;
   const mx=a.reduce((t,x)=>t+x[0],0)/a.length,my=a.reduce((t,x)=>t+x[1],0)/a.length;return a.reduce((t,x)=>t+(x[0]-mx)*(x[1]-my),0)/a.reduce((t,x)=>t+(x[0]-mx)**2,0)*7}
+// Tarikh kasar sahaja, sebab jangkaan tidak setepat hari
+const bila=n=>{const d=at(nd(n)),x=d.getDate();return(x<=10?'awal ':x<=20?'tengah ':'akhir ')+BLN[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'')};
+function batu(j){
+  if(!j)return lastW()>D.profil.sasaran&&!D.profil.hamil?'<p style="margin-top:14px">Belum ada jangkaan, sebab sasaran kalori sekarang hampir sama dengan tenaga yang awak guna. Tambah pergerakan harian supaya berat boleh turun.</p>':'';const w=lastW(),g=D.profil.sasaran,d=dn(weights().at(-1)[0]),P=j.tengah.pts,s=w-g>12?5:w-g>5?2:1,L=[];
+  for(let k=Math.ceil(w/s)*s-s;k>g+.01;k-=s)if(w-k>=.5)L.push(k);L.push(g);
+  const B=L.map(k=>[k,P.findIndex(x=>x<=k+1e-9)]).filter(x=>x[1]>0),r=i=>(P[i-1]-P[i])*7;
+  return`<h3 style="margin-top:22px">Jangkaan sehingga ${kg(g)} kg</h3>${B.length?`<table class="ml"><tbody>${B.map(([k,i])=>`<tr><td>${kg(k)} kg</td><td>${bila(d+i)}</td><td>${r(Math.max(1,i-1)).toFixed(1)} kg/minggu</td></tr>`).join('')}</tbody></table>`:''}
+${j.tengah.sampai==null?`<p style="margin-top:10px">Pada kadar ini, ${kg(g)} kg mungkin ambil masa lebih daripada 3 tahun. Tambah pergerakan harian, atau pilih sasaran yang lebih dekat dahulu.</p>`:''}
+<p class="mute" style="margin-top:10px">Kadar turun makin perlahan sebab badan yang lebih ringan guna kurang tenaga. ${j.belum?'Berat belum turun dalam 4 minggu ini, jadi tarikh di atas hanya boleh dicapai kalau sasaran kalori diikuti.':j.ikut?'Jangkaan ini ikut kadar sebenar awak dalam 4 minggu ini.':'Jangkaan ini ambil kira hari yang terlebih makan. Lepas dua minggu dan tiga catatan berat, ia akan ikut kadar sebenar awak.'}</p>`}
 function trend(){
-  const v=pace(),pl=plan(D.profil,lastW()).deficit*7/7700,f=x=>Math.abs(x).toFixed(1);
-  const t=v==null?(pl&&lastW()>D.profil.sasaran?'Garis putus-putus ialah jangkaan. Catat berat seminggu sekali untuk lihat trend sebenar.':'Catat berat seminggu sekali untuk lihat trend.'):(f(v)==='0.0'?'Berat kekal 4 minggu ini':`${v<0?'Turun':'Naik'} ${f(v)} kg seminggu`)+(pl?`. Jangkaan turun ${f(pl)} kg seminggu.`:'.');
+  const v=pace(),j=jangkaKini(),f=x=>Math.abs(x).toFixed(1);
+  const t=(v==null?'':f(v)==='0.0'?'Berat kekal 4 minggu ini. ':`${v<0?'Turun':'Naik'} ${f(v)} kg seminggu. `)+(j?`Garis putus-putus ialah jangkaan, kawasan lembut ialah julatnya.`:'')+(v==null?' Catat berat seminggu sekali.':'');
   return`<div class="seg">${[['4w','5 minggu'],['all','Hingga sasaran']].map(([k,n])=>`<button data-tr="${k}" aria-pressed="${trMode()===k}">${n}</button>`).join('')}</div><div class="wcb"><svg id="wc" role="img" aria-label="Graf trend berat. ${t}"></svg></div><p class="mute trt">${t}</p>`}
 function chart(){
   const s=$('wc');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const ws=weights().map(([d,k])=>[dn(d),k]),g=D.profil.sasaran,now=dn(today()),[d0,w0]=ws[0],rate=plan(D.profil,w0).deficit/7700,end=rate&&w0>g?d0+(w0-g)/rate:d0,all=trMode()==='all';
-  const a=all?d0:Math.max(d0,now-21),b=all?Math.max(end,now+7):a+35,P=x=>Math.max(Math.min(g,w0),w0-(x-d0)*rate),plan1=end>a?[[a,P(a)],[Math.min(b,end),P(Math.min(b,end))]]:[];
-  const inn=ws.filter(x=>x[0]>=a),pts=inn.length?inn:[ws.at(-1)],vs=[...pts.map(x=>x[1]),...plan1.map(x=>x[1]),...(all?[g]:[])];
+  const ws=weights().map(([d,k])=>[dn(d),k]),g=D.profil.sasaran,now=dn(today()),d0=ws[0][0],dl=ws.at(-1)[0],j=jangkaKini(),all=trMode()==='all';
+  const a=all?d0:Math.max(d0,now-21),b=all?Math.max(j?dl+j.lambat.pts.length-1:0,now+7):a+35,garis=s=>s.pts.map((k,i)=>[dl+i,k]).filter(([x],i,A)=>x>=a&&x<=b&&(i%7===0||i===A.length-1||x===b));
+  const G=j?garis(j.tengah):[],cpt=j?garis(j.cepat):[],lmb=j?garis(j.lambat):[];if(cpt.length&&lmb.at(-1)[0]>cpt.at(-1)[0])cpt.push([lmb.at(-1)[0],cpt.at(-1)[1]]);
+  const inn=ws.filter(x=>x[0]>=a),pts=inn.length?inn:[ws.at(-1)],vs=[...pts,...cpt,...lmb].map(x=>x[1]).concat(all?[g]:[]);
   let lo=Math.min(...vs),hi=Math.max(...vs);const pad=Math.max((hi-lo)*.12,.6);lo-=pad;hi+=pad;
-  const L=30,R=12,T=8,B=22,X=x=>L+10+(x-a)/(b-a)*(W-L-R-10),Y=k=>T+(hi-k)/(hi-lo)*(H-T-B),st=[.5,1,2,5,10,20].find(q=>(hi-lo)/q<=(H<130?3:5))||20,tk=[];
+  const st=[.5,1,2,5,10,20].find(q=>(hi-lo)/q<=(H<130?3:5))||20,L=st<1?38:30,R=12,T=8,B=22,X=x=>L+10+(x-a)/(b-a)*(W-L-R-10),Y=k=>T+(hi-k)/(hi-lo)*(H-T-B),tk=[];
   for(let k=Math.ceil(lo/st)*st;k<=hi;k+=st)tk.push(k);
-  const p=pts.map(x=>[X(x[0]),Y(x[1])]),q=plan1.map(x=>[X(x[0]),Y(x[1])]),e=p.at(-1),path=p.map(z=>z.join(' ')).join('L'),gy=Y(g);
+  const p=pts.map(x=>[X(x[0]),Y(x[1])]),tt=A=>A.map(x=>[X(x[0]),Y(x[1])]),q=tt(G),e=p.at(-1),path=p.map(z=>z.join(' ')).join('L'),gy=Y(g);
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);
   s.innerHTML=`<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--blue)" stop-opacity=".35"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></linearGradient></defs>
 ${tk.map(k=>`<path d="M${L} ${Y(k)}H${W-R}" stroke="var(--line)"/><text x="${L-6}" y="${Y(k)+4}" text-anchor="end">${kg(k)}</text>`).join('')}
 ${all?`<path d="M${L} ${gy}H${W-R}" stroke="var(--sr)" stroke-width="2"/><text x="${L+6}" y="${gy-7}" style="fill:var(--sr);font-weight:700">Sasaran ${kg(g)} kg</text>`:''}
-${q.length?`<path d="M${q[0]}L${q[1]}" stroke="var(--ink)" stroke-opacity=".6" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round"/><text x="${q[0][0]*.32+q[1][0]*.68+6}" y="${q[0][1]*.32+q[1][1]*.68-9}">Jangkaan</text>`:''}
+${q.length>1?`<path d="M${[...tt(cpt),...tt(lmb).reverse()].join('L')}Z" fill="var(--blue)" opacity=".16"/><path d="M${q.join('L')}" fill="none" stroke="var(--ink)" stroke-opacity=".65" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round" stroke-linejoin="round"/>${(z=>`<text x="${Math.min(z[0]+10,W-R-62)}" y="${z[1]-(z[0]+10>W-R-62?24:14)}">Jangkaan</text>`)(q[Math.floor((q.length-1)*(all?.6:.3))])}`:''}
 ${p.length>1?`<path d="M${path}L${e[0]} ${H-B}L${p[0][0]} ${H-B}Z" fill="url(#wg)"/><path d="M${path}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`:''}
 ${p.slice(0,-1).map(z=>`<circle cx="${z[0]}" cy="${z[1]}" r="${p.length>20?0:3}" fill="var(--blue)"/>`).join('')}<circle cx="${e[0]}" cy="${e[1]}" r="10" fill="var(--blue)" opacity=".25"/><circle cx="${e[0]}" cy="${e[1]}" r="5.500" fill="var(--blue)" stroke="light-dark(#fff,#0b1a1c)" stroke-width="2"/>
 <text x="${L}" y="${H-4}">${pendek(nd(a))}</text><text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">${pendek(nd(Math.round((a+b)/2)))}</text><text x="${W-R}" y="${H-4}" text-anchor="end">${pendek(nd(Math.round(b)))}</text>`}
@@ -665,6 +706,7 @@ ${inp('lahir','Tahun lahir','','cth. 1992')}${inp('tinggi','Tinggi (cm)','','cth
 <label class="ck" for="f_hamil"><input type="checkbox" id="f_hamil" data-f="hamil" ${f.hamil?'checked':''}>Sedang hamil atau menyusu</label></form>
 <div id="res" aria-live="polite"></div><p id="ferr" class="err" role="alert"></p>
 <div style="display:flex;gap:10px;margin-top:12px"><button class="go" id="psave" style="flex:1;max-width:320px">${isNew?'Simpan dan mula':'Simpan'}</button></div>
+${isNew?'':temaBox()}
 <div class="data glass"><h3>Salinan rekod</h3><p>Rekod ada dalam telefon ini sahaja. Kalau apps dibuang atau telefon bertukar, rekod hilang. Simpan satu salinan sekali-sekala.</p><div class="btns">${isNew?'':'<button data-eksport="1">Simpan salinan</button>'}<button data-pulih="1">Pulihkan rekod</button></div><input type="file" id="fail" accept=".txt,.json,text/plain,application/json" aria-label="Fail salinan rekod" hidden></div>
 ${isNew?'':`<div id="pasang">${pasangBox()}</div>`}
 <div class="src"><p>Kiraan guna formula Mifflin-St Jeor. Ini anggaran, bukan nasihat perubatan. Kalau awak ada diabetes, sakit buah pinggang, pernah ada gangguan makan atau ambil ubat harian, jumpa doktor dahulu.</p>
@@ -688,11 +730,12 @@ function result(){
   const{p,w,e}=readForm(),r=$('res');if(!r)return;if(e){r.innerHTML='';return}
   const P=plan(p,w),b=bmiKat(P.bmi);
   r.innerHTML=`<div class="res"><div class="big"><div><b>${fmt(P.target)}</b><span>kcal sehari, sasaran makan</span></div><div><b>${fmt(P.tdee)}</b><span>kcal sehari, tenaga diguna</span></div><div><b>${P.bmi.toFixed(1)}</b><span>BMI, ${b} (had Asia)</span></div></div>
-<p>${P.why||''} ${P.weeks?`Anggaran turun ${(P.deficit*7/7700).toFixed(1)} kg seminggu, kira-kira ${P.weeks} minggu untuk sampai ${kg(p.sasaran)} kg.`:''}</p></div>`}
+<p>${P.why||''} ${(j=>mgg(j)?`Anggaran turun ${j.kadar.toFixed(1)} kg seminggu pada mulanya, kemudian makin perlahan. Kira-kira ${mgg(j)} untuk sampai ${kg(p.sasaran)} kg.`:'')(jangka(p,w))}</p></div>`}
 
 let shown='',pos={},was='';
 function render(){
   if(!ready)return;
+  if(D.profil)tema(D.profil.tema);
   const isNew=!D.profil||!lastW(),tab=isNew?'profil':ui.tab;if(isNew)ui.tab=tab;
   $('nav').hidden=isNew;document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   hero();
@@ -834,6 +877,7 @@ document.addEventListener('click',ev=>{
   else if(s.sug){const d=cur(),items={},t0=Date.now();SET[s.sug][s.ix].forEach(({f,q},i)=>items[uid()+i]={m:s.sug,n:f.n,k:f.k,u:f.u,q,p:f.p,c:f.c,f:f.f,...ext(f),at:t0+i});
     ui.sg[s.sug]={open:false,pg:0};write('log',d,{date:d,target:dayOf(d).target,items});
     toast(MEALS[s.sug]+' direkod.',()=>{ui.sg[s.sug]={open:true,pg:0};write('log',d,{date:d,target:dayOf(d).target,items:Object.fromEntries(Object.entries(items).map(([k,v])=>[k,{...v,del:true}]))})},'Batal')}
+  else if(s.tema){tema(s.tema);write('profil','',{tema:s.tema});document.querySelectorAll('[data-tema]').forEach(x=>x.tagName==='BUTTON'&&x.setAttribute('aria-pressed',x===b))}
   else if(s.tr){ui.tr=s.tr;render()}
   else if(s.now){ui.date=null;render()}
   else if(s.pg){const g=$('pg');g.scrollTo({left:s.pg*g.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}

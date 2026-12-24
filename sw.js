@@ -1,5 +1,5 @@
 // Simpan fail apps supaya boleh dibuka tanpa internet. Rekod tidak disentuh di sini.
-const AWAL='pinggan-kalori-',CACHE=AWAL+'22ccc66823';
+const AWAL='pinggan-kalori-',CACHE=AWAL+'22dcaf2344';
 const FAIL=['./','manifest.webmanifest','plus-jakarta-sans.woff2','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FAIL.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith(AWAL)&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
