@@ -128,7 +128,7 @@ button.txt{white-space:nowrap}.sug{margin-top:14px;border-top:1px solid var(--li
 .big{display:flex;gap:12px 30px;flex-wrap:wrap;margin-top:12px}.big b{display:block;font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.03em}.big span{font-size:14px;color:var(--mute)}
 .wcb{height:230px;margin-top:8px}#wc{display:block;width:100%;height:100%}.trt{margin-top:6px}
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;border-radius:99px;background:var(--track);padding:3px;margin-top:12px}.seg button{min-height:38px;border:0;border-radius:99px;background:none;font-size:14px;padding:0 14px;white-space:nowrap}.seg [aria-pressed=true]{background:light-dark(#fff,#ffffff33)}
-.s3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:auto;max-width:100%}.s3 button{padding:0 9px;font-size:13.500px}.s3 svg{width:14px;height:14px;margin-left:5px;vertical-align:-2px}.trt.tp{color:var(--ink)}.tb{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.tb button{padding:0;min-height:44px}.tb [aria-pressed=true]{background:var(--g2);color:var(--gt)}
+.s3{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:auto;max-width:100%}.s3 button{padding:0 9px;font-size:13.500px}.s3 svg{width:14px;height:14px;margin-left:5px;vertical-align:-2px}.trt.tp{color:var(--ink)}.bt{display:block;font-size:30px;line-height:1.2}.rk td:last-child{text-align:right}
 .tr{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 6px}.tr>*{flex:none}.tr .wcb{flex:1;min-height:0}.tr .seg{align-self:center;margin-top:8px}.tr .trt{text-align:center;padding-bottom:4px}
 .trh{display:flex;justify-content:space-between;align-items:center;gap:10px}.trh .go{white-space:nowrap;flex:none}.trh b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.03em}.trh span{font-size:14px;color:var(--mute)}
 @media(max-height:680px){.tr .trt:not(.tp){display:none}}
@@ -340,20 +340,33 @@ function plan(p,w){
   return{bmr,tdee,bmi,floor,target,deficit:d,why};
 }
 // Jangkaan hari demi hari. Bila berat turun, keperluan tenaga turut turun (formula di atas), dan badan
-// berjimat lagi kira-kira 14% daripada kalori yang dikurangkan (Hall dkk., Lancet 2011). f = berapa rapat sasaran diikut.
-const JIMAT=.14,MAKS=1095,simC={};
-function sim(p,w,f){
-  const key=[p.jantina,p.lahir,p.tinggi,p.sasaran,p.aktiviti,p.defisit,!!p.hamil,w,f].join();if(simC[key])return simC[key];
-  const pts=[w];let x=w;while(x>p.sasaran&&pts.length<=MAKS){const d=plan(p,x).deficit*(1-JIMAT)*f/7700;if(d<.004)break;x=Math.max(p.sasaran,x-d);pts.push(x)}
+// berjimat lagi kira-kira 14% daripada kalori yang dikurangkan (Hall dkk., Lancet 2011). Kira-kira 28% tenaga
+// senaman pula diganti semula oleh badan (Careau dkk., Current Biology 2021). f = berapa rapat defisit diikut.
+// r = rekod: A purata makan, wt berapa banyak rekod dipercayai (penuh selepas 7 hari), E purata senaman sehari.
+const JIMAT=.14,GANTI=.28,MAKS=1095,simC={},TIADA={A:0,wt:0,E:0};
+function makanSehari(p,w,r){const P=plan(p,w);return Math.max(r.wt*r.A+(1-r.wt)*P.target,Math.min(P.floor,P.tdee))}
+function sim(p,w,f,r=TIADA){
+  const key=[p.jantina,p.lahir,p.tinggi,p.sasaran,p.aktiviti,p.defisit,!!p.hamil,w,f,r.A,r.wt,r.E].join();if(simC[key])return simC[key];
+  const pts=[w];let x=w;while(x>p.sasaran&&pts.length<=MAKS){
+    const e=(plan(p,x).tdee-makanSehari(p,x,r))*(1-JIMAT)+r.E*(1-GANTI)*x/w,d=e*(e<0?1.75-f:f)/7700; // terlebih makan: julat diterbalikkan
+    if(Math.abs(d)<.004)break;x=Math.max(p.sasaran,x-d);pts.push(x)}
   return simC[key]={pts,sampai:pts.length>1&&x<=p.sasaran?pts.length-1:null};
 }
-// Julat: ikut sasaran sepenuhnya hingga tersasar suku. Lepas dua minggu rekod, ikut kadar sebenar awak.
-function jangka(p,w,kadar){
-  const r=sim(p,w,1).pts;if(r.length<2)return null;const f=kadar!=null&&kadar<-.05?Math.min(1.15,Math.max(.4,-kadar/7/(r[0]-r[1]))):0;
-  const[a,b,c]=f?[f*1.1,f,f*.8]:[1,.875,.75];return{ikut:!!f,belum:kadar!=null&&!f,cepat:sim(p,w,a),tengah:sim(p,w,b),lambat:sim(p,w,c),kadar:(r[0]-r[1])*(f||.875)*7};
+// Julat: ikut defisit sepenuhnya hingga tersasar suku. Lepas dua minggu rekod berat, ikut kadar sebenar awak.
+function jangka(p,w,kadar,r=TIADA){
+  if(p.hamil)return null;const q=sim(p,w,1,r).pts;if(q.length<2)return null;
+  const d=q[0]-q[1],ada=kadar!=null&&d>0,f=ada&&kadar<-.05?Math.min(1.15,Math.max(.4,-kadar/7/d)):0,belum=ada&&!f;
+  const[a,b,c]=f?[f*1.1,f,f*.8]:belum?[.6,.4,.2]:[1,.875,.75];return{ikut:!!f,belum,cepat:sim(p,w,a,r),tengah:sim(p,w,b,r),lambat:sim(p,w,c,r),kadar:d*(f||(belum?.4:.875))*7};
 }
 const mgg=j=>{if(!j)return'';const a=j.cepat.sampai,b=j.lambat.sampai,m=x=>Math.ceil(x/7);return a==null?'':b==null?`sekurang-kurangnya ${m(a)} minggu`:m(a)===m(b)?m(a)+' minggu':`${m(a)} hingga ${m(b)} minggu`};
-const jangkaKini=()=>jangka(D.profil,lastW(),weights().length>2?pace(14):null);
+// Purata makan dan senaman daripada rekod 14 hari. Hari ini belum habis, dan hari yang direkod separuh (bawah 60% sasaran) tidak dikira.
+function rekod(){
+  const t=today(),H=Array.from({length:14},(_,i)=>shift(t,-i)).filter(d=>D.log[d]).map(d=>({d,...dayOf(d)})),M=H.filter(x=>x.d<t&&x.ate>=x.target*.6),n=M.length;
+  const span=H.length?Math.max(7,dn(t)-dn(H.at(-1).d)+1):7,S=H.filter(x=>x.burn>0);
+  return{n,A:n?M.reduce((a,x)=>a+x.ate,0)/n:0,wt:Math.min(1,n/7),E:S.reduce((a,x)=>a+x.burn,0)/span,nx:S.length};
+}
+const ramal=r=>jangka(D.profil,lastW(),weights().length>2?pace(14):null,r);
+const jangkaKini=()=>{const j=ramal(rekod());return j&&j.tengah.pts[1]<lastW()?j:null}; // null bila berat tidak dijangka turun
 // Had BMI untuk orang Asia
 const bmiKat=b=>b<18.5?'kurang berat':b<23?'normal':b<27.5?'berlebihan berat':'obes';
 const burn=(met,min,w)=>Math.round((met-1)*w*min/60); // tolak tenaga rehat supaya tidak dikira dua kali
@@ -391,7 +404,7 @@ function bersih(x){
   if(!/^[pl]$/.test(p.jantina)||!angka(p.lahir,1900,new Date().getFullYear()-18)||!angka(p.tinggi,120,230)||!angka(p.sasaran,30,300)||!angka(p.aktiviti,1,2.5)||!angka(p.defisit,0,1000)||p.sasaran<18.5*(p.tinggi/100)**2-.1)return null;
   const berat=bersihSenarai(obj(x.berat).items,TK,v=>{v=obj(v);return angka(v.kg,30,300)?{kg:v.kg,del:!!v.del}:v.del?{del:true}:null});
   if(!Object.values(berat).some(v=>!v.del))return null;
-  return{profil:{jantina:p.jantina,lahir:p.lahir,tinggi:p.tinggi,sasaran:p.sasaran,aktiviti:p.aktiviti,defisit:p.defisit,hamil:!!p.hamil,...(Number.isInteger(p.tempoh)&&p.tempoh>=1&&p.tempoh<=36&&/^\d{4}-\d\d-\d\d$/.test(p.tamat)?{tempoh:p.tempoh,tamat:p.tamat}:{}),...(Object.hasOwn(TEMA,p.tema)?{tema:p.tema}:{})},berat:{items:berat},
+  return{profil:{jantina:p.jantina,lahir:p.lahir,tinggi:p.tinggi,sasaran:p.sasaran,aktiviti:p.aktiviti,defisit:p.defisit,hamil:!!p.hamil,...(/^\d{4}-\d\d-\d\d$/.test(p.tamat)?{tamat:p.tamat}:{}),...(Object.hasOwn(TEMA,p.tema)?{tema:p.tema}:{})},berat:{items:berat},
     makanan:{items:bersihSenarai(obj(x.makanan).items,ID,v=>{const r=bersihItem(v);return r.del||r.n&&r.k!=null?r:null})},
     log:bersihSenarai(x.log,TK,d=>{d=obj(d);const r={items:bersihSenarai(d.items,ID,v=>{const r=bersihItem(v);return r.n&&r.m&&r.k!=null?r:null})};
       if(TK.test(d.date))r.date=d.date;if(angka(d.target,0,1e4))r.target=d.target;if(angka(d.air,0,30))r.air=d.air;if(angka(d.langkah,0,1e5))r.langkah=d.langkah;return r})};
@@ -661,52 +674,51 @@ ${batu(J)}</section>${bmiBox()}`}
 // Trend berat: garis penuh = rekod sebenar, garis putus-putus = jangkaan ikut defisit
 const DAY=864e5,dn=x=>Math.round(+at(x)/DAY),nd=n=>{const d=new Date(1970,0,1);d.setDate(d.getDate()+n-dn('1970-01-01'));return iso(d)};
 const trMode=()=>{const t=D.profil.tamat;return ui.tr==='me'&&!t?'all':ui.tr||(t?'me':weights().length<3?'all':'4w')};
-// Tempoh pilihan sendiri ke berat sasaran: profil.tempoh (bulan) dan profil.tamat (tarikh akhir)
-const tambahBulan=(s,n)=>{const d=at(s),h=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(h,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)};
-function semakTempoh(tamat){ // boleh = jangkaan sampai sebelum tarikh akhir
-  const p=D.profil,w=lastW(),g=p.sasaran,j=jangkaKini(),dl=dn(weights().at(-1)[0]),n=dn(tamat)-dl;
-  if(w<=g)return{t:`Awak sudah sampai ${kg(g)} kg.`};
-  if(tamat<=today())return{t:'Tempoh ini sudah tamat. Pilih tempoh baharu.'};
-  if(!j)return{t:p.hamil?'Tiada jangkaan turun berat semasa hamil atau menyusu.':'Belum ada jangkaan, sebab sasaran kalori sekarang hampir sama dengan tenaga yang awak guna.'};
-  const s=j.tengah.sampai,cad=s==null?null:penuhT(nd(dl+s)),akhir=penuhT(tamat);
-  if(s!=null&&s<=n)return{boleh:true,s,t:`Boleh. ${kg(g)} kg dijangka sekitar ${cad}.`};
-  if(j.cepat.sampai!=null&&j.cepat.sampai<=n)return{boleh:true,s,t:`Boleh kalau sasaran kalori diikuti setiap hari. Kalau ada hari terlebih, sekitar ${cad}.`};
-  const kini=plan(p,w).deficit,laju=DEF.find(([d])=>{if(d<=p.defisit)return false;const q={...p,defisit:d},r=jangka(q,w,null);return plan(q,w).deficit>kini+20&&r?.tengah.sampai!=null&&r.tengah.sampai<=n});
-  const est=j.tengah.pts[Math.min(n,j.tengah.pts.length-1)],cd=cad?`Cadangan tarikh: ${cad}.`:'Pada kadar sekarang, ia ambil lebih 3 tahun.';
-  return{s,est,t:laju?`${cd} Untuk sampai pada ${akhir}, tukar Kadar turun kepada ${fmt(laju[0])} kcal di tab Saya.`:`Tempoh terlalu singkat, perlu turun ${((w-g)/n*7).toFixed(1)} kg seminggu. ${cd} Pada ${akhir}, berat dijangka ${kg(Math.round(est))} kg.`}}
+// Berat dijangka pada tarikh pilihan sendiri (profil.tamat), daripada defisit makanan dan senaman yang direkod
+function padaTarikh(tamat){
+  const p=D.profil,w=lastW(),n=dn(tamat)-dn(weights().at(-1)[0]),r=rekod();
+  if(p.hamil)return{t:'Tiada jangkaan turun berat semasa hamil atau menyusu.'};
+  if(w<=p.sasaran)return{t:`Awak sudah sampai ${kg(p.sasaran)} kg.`};
+  if(tamat<=today())return{t:'Tarikh ini sudah lepas. Pilih tarikh baharu.'};
+  const j=ramal(r),k=s=>s.pts[Math.min(n,s.pts.length-1)],b=x=>Math.round(x*10)/10,I=makanSehari(p,w,r),def=Math.round(plan(p,w).tdee-I);
+  const est=b(j?k(j.tengah):w),beza=b(w-est),a=j?b(w-k(j.lambat)):0,z=j?b(w-k(j.cepat)):0,es=r.E*(1-GANTI),sen=es&&beza>0&&def>0?beza*es/(def*(1-JIMAT)+es):0;
+  const asas=(r.n?r.n<7?`Baru ${r.n} hari makanan direkod, selebihnya ikut pelan.`:`Ikut purata ${r.n} hari rekod makanan${r.nx?' dan senaman awak':''}.`:'Belum ada rekod makanan sehari penuh, jadi ini ikut pelan.')+(j?.belum?' Berat belum turun dalam 4 minggu ini, jadi jangkaan diperlahankan.':j?.ikut?' Disesuaikan dengan kadar berat sebenar awak.':'');
+  const hasil=beza>0?`turun ${kg(beza)} kg${a<z?` (julat ${kg(a)} hingga ${kg(z)} kg)`:''}`:beza<0?`naik ${kg(-beza)} kg`:'hampir tidak berubah';
+  const sp=j?.tengah.sampai;
+  return{j,est,beza,def,E:Math.round(r.E),sen,nx:r.nx,asas,hasil,lantai:r.wt*r.A+(1-r.wt)*plan(p,w).target<I-1?I:0,seminggu:beza/n*7,
+    sampai:sp!=null&&sp<=n?penuhT(nd(dn(tamat)-n+sp)):'',t:`Dijangka ${kg(est)} kg, ${hasil}. ${asas}`}}
 function pace(min=6){ // kg seminggu daripada rekod 28 hari terakhir (garis lurus terbaik)
   const w=weights(),e=dn(w.at(-1)[0]),a=w.filter(x=>dn(x[0])>=e-28).map(x=>[dn(x[0]),x[1]]);if(a.length<2||a.at(-1)[0]-a[0][0]<min)return null;
   const mx=a.reduce((t,x)=>t+x[0],0)/a.length,my=a.reduce((t,x)=>t+x[1],0)/a.length;return a.reduce((t,x)=>t+(x[0]-mx)*(x[1]-my),0)/a.reduce((t,x)=>t+(x[0]-mx)**2,0)*7}
 // Tarikh kasar sahaja, sebab jangkaan tidak setepat hari
 const bila=n=>{const d=at(nd(n)),x=d.getDate();return(x<=10?'awal ':x<=20?'tengah ':'akhir ')+BLN[d.getMonth()]+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'')};
 function batu(j){
-  if(!j)return lastW()>D.profil.sasaran&&!D.profil.hamil?'<p style="margin-top:14px">Belum ada jangkaan, sebab sasaran kalori sekarang hampir sama dengan tenaga yang awak guna. Tambah pergerakan harian supaya berat boleh turun.</p>':'';const w=lastW(),g=D.profil.sasaran,d=dn(weights().at(-1)[0]),P=j.tengah.pts,s=w-g>12?5:w-g>5?2:1,L=[];
+  if(!j)return lastW()>D.profil.sasaran&&!D.profil.hamil?'<p style="margin-top:14px">Berat belum dijangka turun, sebab kalori makanan sekarang hampir sama atau lebih daripada tenaga yang awak guna. Kurangkan kalori atau tambah senaman.</p>':'';const w=lastW(),g=D.profil.sasaran,d=dn(weights().at(-1)[0]),P=j.tengah.pts,s=w-g>12?5:w-g>5?2:1,L=[];
   for(let k=Math.ceil(w/s)*s-s;k>g+.01;k-=s)if(w-k>=.5)L.push(k);L.push(g);
   const B=L.map(k=>[k,P.findIndex(x=>x<=k+1e-9)]).filter(x=>x[1]>0),r=i=>(P[i-1]-P[i])*7;
   return`<h3 style="margin-top:22px">Jangkaan sehingga ${kg(g)} kg</h3>${B.length?`<table class="ml"><tbody>${B.map(([k,i])=>`<tr><td>${kg(k)} kg</td><td>${bila(d+i)}</td><td>${r(Math.max(1,i-1)).toFixed(1)} kg/minggu</td></tr>`).join('')}</tbody></table>`:''}
 ${j.tengah.sampai==null?`<p style="margin-top:10px">Pada kadar ini, ${kg(g)} kg mungkin ambil masa lebih daripada 3 tahun. Tambah pergerakan harian, atau pilih sasaran yang lebih dekat dahulu.</p>`:''}
-<p class="mute" style="margin-top:10px">Kadar turun makin perlahan sebab badan yang lebih ringan guna kurang tenaga. ${j.belum?'Berat belum turun dalam 4 minggu ini, jadi tarikh di atas hanya boleh dicapai kalau sasaran kalori diikuti.':j.ikut?'Jangkaan ini ikut kadar sebenar awak dalam 4 minggu ini.':'Jangkaan ini ambil kira hari yang terlebih makan. Lepas dua minggu dan tiga catatan berat, ia akan ikut kadar sebenar awak.'}</p>`}
+<p class="mute" style="margin-top:10px">Kadar turun makin perlahan sebab badan yang lebih ringan guna kurang tenaga. ${j.belum?'Berat belum turun dalam 4 minggu ini, jadi jangkaan diperlahankan.':j.ikut?'Jangkaan ini ikut kadar sebenar awak dalam 4 minggu ini.':'Jangkaan ini ikut rekod makanan dan senaman 14 hari terakhir, dan pelan kalori kalau rekod belum cukup 7 hari. Lepas dua minggu dan tiga catatan berat, ia ikut kadar sebenar awak.'}</p>`}
 function trend(){
   const v=pace(),j=jangkaKini(),f=x=>Math.abs(x).toFixed(1);
-  const md=trMode(),B=D.profil.tempoh,T=D.profil.tamat,t=md==='me'?semakTempoh(T).t:(v==null?'':f(v)==='0.0'?'Berat kekal 4 minggu ini. ':`${v<0?'Turun':'Naik'} ${f(v)} kg seminggu. `)+(j?`Garis putus-putus ialah jangkaan, kawasan lembut ialah julatnya.`:'')+(v==null?' Catat berat seminggu sekali.':'');
-  return`<div class="seg s3">${[['4w','5 minggu'],['all','Hingga sasaran'],['me',T?`${B} bulan${IC.pen}`:'Pilih tempoh']].map(([k,n])=>`<button data-tr="${k}" aria-pressed="${md===k}"${k==='me'&&T?` aria-label="Tempoh ${B} bulan, tekan sekali lagi untuk ubah"`:''}>${n}</button>`).join('')}</div><div class="wcb"><svg id="wc" role="img" aria-label="Graf trend berat. ${t}"></svg></div><p class="mute trt${md==='me'?' tp':''}">${t}</p>`}
+  const md=trMode(),T=D.profil.tamat,t=md==='me'?padaTarikh(T).t:(v==null?'':f(v)==='0.0'?'Berat kekal 4 minggu ini. ':`${v<0?'Turun':'Naik'} ${f(v)} kg seminggu. `)+(j?`Garis putus-putus ialah jangkaan, kawasan lembut ialah julatnya.`:'')+(v==null?' Catat berat seminggu sekali.':'');
+  return`<div class="seg s3">${[['4w','5 minggu'],['all','Hingga sasaran'],['me',T?penuhT(T)+IC.pen:'Pilih tarikh']].map(([k,n])=>`<button data-tr="${k}" aria-pressed="${md===k}"${k==='me'&&T?` aria-label="Tarikh ${penuhT(T)}, tekan sekali lagi untuk ubah"`:''}>${n}</button>`).join('')}</div><div class="wcb"><svg id="wc" role="img" aria-label="Graf trend berat. ${t}"></svg></div><p class="mute trt${md==='me'?' tp':''}">${t}</p>`}
 function chart(){
   const s=$('wc');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const ws=weights().map(([d,k])=>[dn(d),k]),g=D.profil.sasaran,now=dn(today()),d0=ws[0][0],dl=ws.at(-1)[0],j=jangkaKini(),me=trMode()==='me',all=trMode()!=='4w',tm=me?dn(D.profil.tamat):0,ck=me?semakTempoh(D.profil.tamat):{},cp=me&&ck.s!=null?dl+ck.s:null,rdh=H<130;
-  const a=all?d0:Math.max(d0,now-21),b=me?Math.max(tm,j?dl+j.tengah.pts.length-1:0,now+7):all?Math.max(j?dl+j.lambat.pts.length-1:0,now+7):a+35,garis=s=>s.pts.map((k,i)=>[dl+i,k]).filter(([x],i,A)=>x>=a&&x<=b&&(i%7===0||i===A.length-1||x===b));
+  const ws=weights().map(([d,k])=>[dn(d),k]),g=D.profil.sasaran,now=dn(today()),d0=ws[0][0],dl=ws.at(-1)[0],J=jangkaKini(),me=trMode()==='me',all=trMode()!=='4w',tm=me?dn(D.profil.tamat):0,ck=me?padaTarikh(D.profil.tamat):{};
+  const j=me?ck.j:J,a=me?Math.max(d0,now-Math.max(21,(tm-now)/2)):all?d0:Math.max(d0,now-21),b=me?Math.max(tm,now+7):all?Math.max(j?dl+j.lambat.pts.length-1:0,now+7):a+35,garis=s=>(me&&dl+s.pts.length-1<b?[...s.pts,...Array(b-dl-s.pts.length+1).fill(s.pts.at(-1))]:s.pts).map((k,i)=>[dl+i,k]).filter(([x],i,A)=>x>=a&&x<=b&&(i%7===0||i===A.length-1||x===b));
   const G=j?garis(j.tengah):[],cpt=j?garis(j.cepat):[],lmb=j?garis(j.lambat):[];if(cpt.length&&lmb.at(-1)[0]>cpt.at(-1)[0])cpt.push([lmb.at(-1)[0],cpt.at(-1)[1]]);
-  const inn=ws.filter(x=>x[0]>=a),pts=inn.length?inn:[ws.at(-1)],vs=[...pts,...cpt,...lmb].map(x=>x[1]).concat(all?[g]:[]);
-  let lo=Math.min(...vs),hi=Math.max(...vs);const pad=Math.max((hi-lo)*.12,.6);lo-=me&&!rdh?Math.max(pad,(hi-lo)*24/Math.max(60,H-60)):pad;hi+=me?pad*(rdh?5:2):pad;
+  const inn=ws.filter(x=>x[0]>=a),pts=inn.length?inn:[ws.at(-1)],vs=[...pts,...cpt,...lmb].map(x=>x[1]).concat(all&&!me?[g]:[]);
+  let lo=Math.min(...vs),hi=Math.max(...vs);const pad=Math.max((hi-lo)*.12,.6);lo-=me?Math.max(pad,(hi-lo)*30/Math.max(60,H-60)):pad;hi+=pad;
   const st=[.5,1,2,5,10,20].find(q=>(hi-lo)/q<=(H<130?3:5))||20,L=st<1?38:30,R=12,T=8,B=22,X=x=>L+10+(x-a)/(b-a)*(W-L-R-10),Y=k=>T+(hi-k)/(hi-lo)*(H-T-B),tk=[];
   for(let k=Math.ceil(lo/st)*st;k<=hi;k+=st)tk.push(k);
-  const p=pts.map(x=>[X(x[0]),Y(x[1])]),tt=A=>A.map(x=>[X(x[0]),Y(x[1])]),q=tt(G),e=p.at(-1),path=p.map(z=>z.join(' ')).join('L'),gy=Y(g),kan=cp!=null&&X(cp)<L+130; // kan = label sasaran di kanan
+  const p=pts.map(x=>[X(x[0]),Y(x[1])]),tt=A=>A.map(x=>[X(x[0]),Y(x[1])]),q=tt(G),e=p.at(-1),path=p.map(z=>z.join(' ')).join('L'),gy=Y(g);
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);
   s.innerHTML=`<defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--blue)" stop-opacity=".35"/><stop offset="1" stop-color="var(--blue)" stop-opacity="0"/></linearGradient></defs>
 ${tk.map(k=>`<path d="M${L} ${Y(k)}H${W-R}" stroke="var(--line)"/><text x="${L-6}" y="${Y(k)+4}" text-anchor="end">${kg(k)}</text>`).join('')}
-${all?`<path d="M${L} ${gy}H${W-R}" stroke="var(--sr)" stroke-width="2"/><text x="${kan?W-R-6:L+6}" y="${gy-7}" text-anchor="${kan?'end':'start'}" style="fill:var(--sr);font-weight:700">Sasaran ${kg(g)} kg</text>`:''}
+${all&&(!me||g>=lo)?`<path d="M${L} ${gy}H${W-R}" stroke="var(--sr)" stroke-width="2"/><text x="${L+6}" y="${gy-7}" style="fill:var(--sr);font-weight:700">${me&&ck.sampai?'':`Sasaran ${kg(g)} kg`}</text>`:''}
 ${q.length>1?`<path d="M${[...tt(cpt),...tt(lmb).reverse()].join('L')}Z" fill="var(--blue)" opacity=".16"/><path d="M${q.join('L')}" fill="none" stroke="var(--ink)" stroke-opacity=".65" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round" stroke-linejoin="round"/>${me?'':(z=>`<text x="${Math.min(z[0]+10,W-R-62)}" y="${z[1]-(z[0]+10>W-R-62?24:14)}">Jangkaan</text>`)(q[Math.floor((q.length-1)*(all?.6:.3))])}`:''}
-${me&&tm>a?(x=>{const kn=x>W*.6,ta=kn?'end':'start',dx=kn?-6:6,y=ck.est!=null?Y(ck.est):0;return`<path d="M${x} ${T}V${!kan&&x<L+110?gy-22:H-B}" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${x+dx}" y="${T+10}" text-anchor="${ta}">${D.profil.tempoh} bulan: ${penuhT(D.profil.tamat)}</text>${y?`<circle cx="${x}" cy="${y}" r="4.500" fill="var(--ink)"/>${rdh?'':`<text x="${x+9}" y="${y-7}" style="font-weight:700">${kg(Math.round(ck.est))} kg</text>`}`:''}`})(X(tm)):''}
-${cp!=null?`<circle cx="${X(cp)}" cy="${gy}" r="5.500" fill="var(--sr)"/>${rdh?'':`<text x="${Math.min(W-R,Math.max(L+76,X(cp)+6))}" y="${gy+18}" text-anchor="end" style="fill:var(--sr);font-weight:700">${penuhT(nd(cp))}</text>`}`:''}
+${ck.est!=null?(y=>`<circle cx="${X(tm)}" cy="${y}" r="5.500" fill="var(--sr)" stroke="light-dark(#fff,#0b1a1c)" stroke-width="2"/><text x="${X(tm)-4}" y="${ck.beza<0?y-12:y+20}" text-anchor="end" style="fill:var(--sr);font-weight:700">${kg(ck.est)} kg</text>`)(Y(ck.est)):''}
 ${p.length>1?`<path d="M${path}L${e[0]} ${H-B}L${p[0][0]} ${H-B}Z" fill="url(#wg)"/><path d="M${path}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`:''}
 ${p.slice(0,-1).map(z=>`<circle cx="${z[0]}" cy="${z[1]}" r="${p.length>20?0:3}" fill="var(--blue)"/>`).join('')}<circle cx="${e[0]}" cy="${e[1]}" r="10" fill="var(--blue)" opacity=".25"/><circle cx="${e[0]}" cy="${e[1]}" r="5.500" fill="var(--blue)" stroke="light-dark(#fff,#0b1a1c)" stroke-width="2"/>
 <text x="${L}" y="${H-4}">${penuhT(nd(a))}</text><text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">${penuhT(nd(Math.round((a+b)/2)))}</text><text x="${W-R}" y="${H-4}" text-anchor="end">${penuhT(nd(Math.round(b)))}</text>`}
@@ -861,20 +873,23 @@ function drawDlg(){
   else if(o.t==='ex')dlg.innerHTML=head('Senaman')+`<div class="db"><label for="d_e">Jenis<select id="d_e" data-d="e">${opts([...EX.map((e,i)=>[i,e[0]]),['x','Lain, isi kalori sendiri']],o.e)}</select></label>${o.e==='x'?fld('n','Nama senaman',0,'cth. Zumba')+fld('k','Kalori dibakar (kcal)',1,'cth. 200'):fld('min','Berapa minit',1,'cth. 30')}<p id="exr" class="num" style="font-size:22px"></p><p class="mute">Anggaran ikut berat awak. Jam atau mesin selalunya tunjuk lebih tinggi.</p><p class="err" id="derr" role="alert"></p><button class="go" data-ok="1">Tambah</button></div>`,exr();
   else if(o.t==='warn')dlg.innerHTML=head('Pantau had')+`<div class="db">${warnBox(dayOf(cur()))||'<p>Semua dalam had.</p>'}<p class="mute">${missing(macros(dayOf(cur()).items))}</p><button data-tab="makan">Lihat makanan</button></div>`;
   else if(o.t==='step')dlg.innerHTML=head('Langkah')+`<div class="db">${fld('st','Jumlah langkah '+label(cur()).toLowerCase(),1,'cth. 6500')}<p class="err" id="derr" role="alert"></p><button class="go" data-ok="1">Simpan</button></div>`;
-  else if(o.t==='tmp'){dlg.innerHTML=head('Tempoh')+`<div class="db"><p>Berapa bulan awak nak ambil untuk turun dari ${kg(lastW())} ke ${kg(D.profil.sasaran)} kg?</p><div class="tb">${[1,2,3,6,12].map(n=>`<button data-bln="${n}" aria-label="${n} bulan">${n}</button>`).join('')}</div>${fld('bln','Bilangan bulan',1,'cth. 2')}<p id="tmr" aria-live="polite"></p><p class="err" id="derr" role="alert"></p><button class="go" data-ok="1">Simpan</button>${D.profil.tamat?'<button class="txt" data-buang="1">Buang tempoh ini</button>':''}</div>`;tmr()}
+  else if(o.t==='tmp'){dlg.innerHTML=head('Berat pada tarikh')+`<div class="db"><label for="d_tamat">Pilih tarikh<input type="date" id="d_tamat" data-d="tamat" min="${shift(today(),1)}" max="${shift(today(),MAKS-30)}" value="${esc(o.tamat)}"></label><div id="tmr" aria-live="polite"></div><p class="err" id="derr" role="alert"></p><button class="go" data-ok="1">Simpan</button>${D.profil.tamat?'<button class="txt" data-buang="1">Buang tarikh ini</button>':''}</div>`;tmr()}
   else if(o.t==='w')dlg.innerHTML=head('Berat')+`<div class="db"><label for="d_date">Tarikh<input type="date" id="d_date" data-d="date" max="${today()}" value="${esc(o.date)}"></label>${fld('kg','Berat (kg)',1,'cth. 71.2')}<p class="err" id="derr" role="alert"></p><button class="go" data-ok="1">Simpan</button>${o.old&&weights().length>1?'<button class="txt" data-del="1">Padam rekod</button>':''}</div>`;
   if(o.t!=='food')segar();
 }
 function exr(){const o=ui.dlg,m=num(o.min);if($('exr'))$('exr').textContent=o.e!=='x'&&m>0&&m<=600?burn(EX[o.e][1],m,lastW())+' kcal':''}
-const bulanSah=s=>/^\d{1,2}$/.test(String(s).trim())&&+s>=1&&+s<=36?+s:0;
-function tmr(){const n=bulanSah(ui.dlg.bln),e=$('tmr');if(e)e.innerHTML=n?`<b>Tarikh akhir ${penuhT(tambahBulan(today(),n))}</b><br>${semakTempoh(tambahBulan(today(),n)).t}`:'';dlg.querySelectorAll('[data-bln]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.bln===n))}
+const tarikhSah=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')&&s>today()&&s<=shift(today(),MAKS-30);
+function tmr(){
+  const s=ui.dlg.tamat,e=$('tmr');if(!e)return;if(!tarikhSah(s)){e.innerHTML='';return}const c=padaTarikh(s);if(c.est==null){e.textContent=c.t;return}
+  const br=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;
+  e.innerHTML=`<p><b class="bt">${kg(c.est)} kg</b>dijangka ${c.hasil}</p><table class="ml rk"><tbody>${br(c.def<0?'Terlebih makan':'Defisit makanan',fmt(Math.abs(c.def))+' kcal sehari')}${br('Senaman',c.nx?`${fmt(c.E)} kcal sehari${c.sen>=.1?`, tambah ${kg(c.sen)} kg`:''}`:'belum direkod')}${c.beza>0&&!c.sampai?br('Purata turun',c.seminggu.toFixed(1)+' kg seminggu'):''}${c.sampai?br(`Sampai ${kg(D.profil.sasaran)} kg`,'sekitar '+c.sampai):''}</tbody></table><p class="mute">${c.asas}${c.lantai?` Makanan dikira pada ${fmt(c.lantai)} kcal, iaitu had paling rendah yang selamat.`:''}</p>`}
 const derr=t=>{$('derr').textContent=t};
 function ok(){
   const o=ui.dlg,date=cur();
   if(dlg.querySelector('.ps')&&!(o.qty>0))return;
   if(o.t==='food'){if(!o.pick)return;const p=o.pick,id=uid();putItem(date,id,{m:o.m,n:p.n,k:p.k,u:p.u||'',q:o.qty,...(p.p!=null?{p:p.p,c:p.c,f:p.f}:{}),...ext(p),at:Date.now()});o.pick=null;o.qty=1;o.q='';$('d_q').value='';foodList();foot();save();return toast(p.n+' ditambah.',()=>padam(date,id),'Batal')}
   if(o.t==='step'){const v=num(String(o.st).replace(/[, ]/g,''));if(!(v>=0&&v<=100000))return derr('Isi angka antara 0 dan 100,000.');write('log',date,{date,target:dayOf(date).target,langkah:Math.round(v)});closeDlg();return toast('Langkah disimpan.')}
-  if(o.t==='tmp'){const n=bulanSah(o.bln);if(!n)return derr('Isi bilangan bulan, dari 1 hingga 36.');ui.tr='me';write('profil','',{tempoh:n,tamat:tambahBulan(today(),n)});closeDlg();return toast('Tempoh disimpan.')}
+  if(o.t==='tmp'){if(!tarikhSah(o.tamat))return derr(`Pilih tarikh antara esok dan ${penuhT(shift(today(),MAKS-30))}.`);ui.tr='me';write('profil','',{tamat:o.tamat});closeDlg();return toast('Tarikh disimpan.')}
   if(o.t==='w'){const v=num(o.kg);if(!/^\d{4}-\d\d-\d\d$/.test(o.date)||o.date>today())return derr('Pilih tarikh hari ini atau sebelumnya.');if(!(v>=30&&v<=300))return derr('Berat perlu antara 30 dan 300 kg.');
     const items={[o.date]:{kg:Math.round(v*10)/10}};if(o.old&&o.old!==o.date)items[o.old]={del:true};ui.form=null;write('berat','',{items});closeDlg();return toast('Berat disimpan.')}
   if(o.t==='ex'&&o.e!=='x'){const m=num(o.min);if(!(m>0&&m<=600))return derr('Isi minit antara 1 dan 600.');putItem(date,uid(),{m:'x',n:EX[o.e][0],k:burn(EX[o.e][1],m,lastW()),u:m+' minit',at:Date.now()});closeDlg();return toast('Senaman ditambah.')}
@@ -901,9 +916,8 @@ document.addEventListener('click',ev=>{
     ui.sg[s.sug]={open:false,pg:0};write('log',d,{date:d,target:dayOf(d).target,items});
     toast(MEALS[s.sug]+' direkod.',()=>{ui.sg[s.sug]={open:true,pg:0};write('log',d,{date:d,target:dayOf(d).target,items:Object.fromEntries(Object.entries(items).map(([k,v])=>[k,{...v,del:true}]))})},'Batal')}
   else if(s.tema){tema(s.tema);write('profil','',{tema:s.tema});document.querySelectorAll('[data-tema]').forEach(x=>x.tagName==='BUTTON'&&x.setAttribute('aria-pressed',x===b))}
-  else if(s.bln){o.bln=s.bln;$('d_bln').value=s.bln;derr('');tmr();save()}
-  else if(s.buang){ui.tr='all';write('profil','',{tempoh:null,tamat:null});closeDlg();toast('Tempoh dibuang.')}
-  else if(s.tr==='me'&&(!D.profil.tamat||trMode()==='me')){if(lastW()<=D.profil.sasaran)toast('Berat awak sudah pada sasaran. Ubah berat sasaran di tab Saya dahulu.');else openDlg({t:'tmp',bln:D.profil.tempoh??''})}
+  else if(s.buang){ui.tr='all';write('profil','',{tamat:null});closeDlg();toast('Tarikh dibuang.')}
+  else if(s.tr==='me'&&(!D.profil.tamat||trMode()==='me')){if(lastW()<=D.profil.sasaran)toast('Berat awak sudah pada sasaran. Ubah berat sasaran di tab Saya dahulu.');else openDlg({t:'tmp',tamat:D.profil.tamat>today()?D.profil.tamat:shift(today(),30)})}
   else if(s.tr){ui.tr=s.tr;render()}
   else if(s.now){ui.date=null;render()}
   else if(s.pg){const g=$('pg');g.scrollTo({left:s.pg*g.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
@@ -938,7 +952,7 @@ function saveProfil(){const{p,w,e}=readForm();$('ferr').textContent=e;if(e)retur
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='pf')saveProfil()});
 document.addEventListener('input',e=>{const t=e.target,v=t.type==='checkbox'?t.checked:t.value;
   if(t.dataset.f){ui.form[t.dataset.f]=v;$('ferr').textContent='';result()}
-  else if(t.dataset.d&&ui.dlg){ui.dlg[t.dataset.d]=v;if(t.id==='d_q')foodList();else if(t.id==='d_e'){drawDlg();$('d_e').focus()}else if(t.id==='d_min')exr();else if(t.id==='d_bln'){derr('');tmr()}else if(t.id==='d_gram')setGram(v);else if(t.id==='d_sg'||t.id==='d_k')segar()}save()});
+  else if(t.dataset.d&&ui.dlg){ui.dlg[t.dataset.d]=v;if(t.id==='d_q')foodList();else if(t.id==='d_e'){drawDlg();$('d_e').focus()}else if(t.id==='d_min')exr();else if(t.id==='d_tamat'){derr('');tmr()}else if(t.id==='d_gram')setGram(v);else if(t.id==='d_sg'||t.id==='d_k')segar()}save()});
 dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=search]):not([type=checkbox])')){e.preventDefault();ok()}});
 dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='d_q'){e.preventDefault();e.target.blur();if(!shownFoods.length)cari()}});
 dlg.addEventListener('close',()=>{ui.dlg=null;document.body.append(toastEl);save()});
