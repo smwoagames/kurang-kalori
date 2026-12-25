@@ -320,6 +320,7 @@ const today=()=>iso(new Date()),at=s=>{const[y,m,d]=s.split('-');return new Date
 const shift=(s,n)=>{const d=at(s);d.setDate(d.getDate()+n);return iso(d)};
 const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],BLN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogos','Sep','Okt','Nov','Dis'];
 const tarikh=s=>{const d=at(s);return HARI[d.getDay()]+', '+d.getDate()+' '+BLN[d.getMonth()]},pendek=s=>{const d=at(s);return d.getDate()+' '+BLN[d.getMonth()]};
+const penuhT=s=>pendek(s)+' '+at(s).getFullYear();
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 // ---------- Kiraan ----------
@@ -692,7 +693,7 @@ ${all?`<path d="M${L} ${gy}H${W-R}" stroke="var(--sr)" stroke-width="2"/><text x
 ${q.length>1?`<path d="M${[...tt(cpt),...tt(lmb).reverse()].join('L')}Z" fill="var(--blue)" opacity=".16"/><path d="M${q.join('L')}" fill="none" stroke="var(--ink)" stroke-opacity=".65" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round" stroke-linejoin="round"/>${(z=>`<text x="${Math.min(z[0]+10,W-R-62)}" y="${z[1]-(z[0]+10>W-R-62?24:14)}">Jangkaan</text>`)(q[Math.floor((q.length-1)*(all?.6:.3))])}`:''}
 ${p.length>1?`<path d="M${path}L${e[0]} ${H-B}L${p[0][0]} ${H-B}Z" fill="url(#wg)"/><path d="M${path}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`:''}
 ${p.slice(0,-1).map(z=>`<circle cx="${z[0]}" cy="${z[1]}" r="${p.length>20?0:3}" fill="var(--blue)"/>`).join('')}<circle cx="${e[0]}" cy="${e[1]}" r="10" fill="var(--blue)" opacity=".25"/><circle cx="${e[0]}" cy="${e[1]}" r="5.500" fill="var(--blue)" stroke="light-dark(#fff,#0b1a1c)" stroke-width="2"/>
-<text x="${L}" y="${H-4}">${pendek(nd(a))}</text><text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">${pendek(nd(Math.round((a+b)/2)))}</text><text x="${W-R}" y="${H-4}" text-anchor="end">${pendek(nd(Math.round(b)))}</text>`}
+<text x="${L}" y="${H-4}">${penuhT(nd(a))}</text><text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle">${penuhT(nd(Math.round((a+b)/2)))}</text><text x="${W-R}" y="${H-4}" text-anchor="end">${penuhT(nd(Math.round(b)))}</text>`}
 
 // ---------- Profil ----------
 const opts=(a,v)=>a.map(([k,t])=>`<option value="${k}" ${String(k)===String(v)?'selected':''}>${t}</option>`).join('');
