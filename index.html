@@ -117,7 +117,7 @@ button.txt{white-space:nowrap}.sug{margin-top:14px;border-top:1px solid var(--li
 .cap{margin-top:30px}.cap .hb{position:relative;max-width:none;margin:0;height:14px;border-radius:9px;background:var(--track);overflow:visible}.jl{position:absolute;top:50%;transform:translate(-50%,-62%);width:34px;height:34px}.jl svg{display:block;width:100%;height:100%}.cap p{position:relative}.cap .hb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--g1),#3aa95c)}.cap p{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}.cap b{color:var(--ink);font-size:15px}
 .pick [data-ex]{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;line-height:1.2;border-radius:18px}
 .rw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.rw .row{flex:1;border:0}.rm{flex:none;width:44px;padding:0;margin-right:-8px;background:none;border:0;color:var(--mute);display:grid;place-items:center}.rm svg{width:21px;height:21px}
-.nt{display:grid;gap:8px;padding:14px 0 4px}.nt .row{border-bottom:1px solid var(--line)}.nt h3{font-size:15px}.nt a{color:var(--blue)}.net{width:100%;margin-top:12px}
+.nt{display:grid;gap:8px;padding:14px 0 4px}.nt .row{border-bottom:1px solid var(--line)}.nt h3{font-size:15px}.nt a{color:var(--blue)}.nt a.gg{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:16px;background:linear-gradient(var(--g1),var(--g2));color:var(--gt);font-weight:600;text-decoration:none}.nt .net{margin-top:6px}.net{width:100%;margin-top:12px}
 .note{padding:12px 16px;margin-bottom:14px}
 .src{margin:22px 4px 0;font-size:14px;color:var(--mute)}.src a{color:inherit}
 .bars{display:grid;gap:8px;margin-top:16px}
@@ -157,6 +157,11 @@ dialog::backdrop{background:#04100f80}
 .df{max-height:72%;overflow-y:auto;flex:none;padding:12px 16px 16px;border-top:1px solid var(--line);display:grid;gap:10px;background:var(--soft)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:none}.chips button{flex:none;padding-inline:14px;border-radius:99px}.chips [aria-pressed=true]{background:var(--g2);color:var(--gt)}
 .q{display:flex;align-items:center;gap:8px}.q button{width:48px;padding:0;font-size:22px}.q output{min-width:56px;text-align:center;font-weight:700}.q .go{flex:1;width:auto;font-size:16px;padding-inline:8px}
+.kcc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;margin-bottom:22px;border-radius:24px}.kcc svg{width:46px;height:46px;flex:none}.kcc b{display:block;font-size:17px}.kcc small{color:var(--mute);font-weight:500;font-size:14px}
+.kr{display:grid;gap:12px}.kr h3{font-size:19px;line-height:1.25}.kr .kb{display:flex;align-items:baseline;gap:8px}.kr .kb b{font-size:46px;line-height:1;letter-spacing:-.03em}.kr .kb+p{color:var(--mute);font-size:15px}.kr .kb+p.bad{color:var(--red);font-weight:600}
+.kn{display:grid;gap:11px}.kn>div{display:flex;align-items:center;gap:11px}.kn .cm{width:30px;height:30px;flex:none}.kn>div>div{flex:1}.kn p{display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:1.2;margin-bottom:4px}.kn span{color:var(--mute);font-size:13px}.kn em{font-style:normal;font-weight:700;margin-left:auto;font-size:16px}.kn .ov span{color:var(--red);font-weight:600}.kn .ht{display:flex}.kn .ht i{border-radius:0;flex:none}
+.krk{display:flex;gap:8px}.krk select{flex:0 1 42%;min-width:0;margin:0}.krk .go{flex:1;width:auto!important;padding-inline:8px}.kr .txt{color:light-dark(var(--g1),var(--ink));padding-left:0}
+@media(max-height:735px){.kr{gap:8px}.kr .kb b{font-size:34px}.kn{gap:7px}.kn .cm{width:24px;height:24px}#kf{padding-block:8px 10px}}
 .ps{display:grid;gap:10px}.err:empty,#pw:empty{display:none}.ps .seg{display:grid;grid-template-columns:repeat(3,1fr);margin:0}.ps .seg button{min-height:44px;font-size:15px}.ps .q{justify-content:space-between}.ps .q>div{display:flex;align-items:center;gap:6px}.ps .q output{min-width:44px}
 .ps label{display:flex;align-items:center;gap:8px;font-size:16px}.ps label input{width:88px;margin:0;text-align:right;font-weight:600}.ps .go{width:100%}.ps .go:disabled{opacity:.5;cursor:default}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:6px 8px 6px 16px;display:flex;gap:8px;align-items:center;z-index:9;width:max-content;max-width:calc(100% - 32px);min-height:48px;font-weight:600}
@@ -181,6 +186,7 @@ nav{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 {
 // ---------- Data makanan: [nama, kcal, hidangan, kumpulan] ----------
 // Lajur: kumpulan|nama|kcal|hidangan|protein g|lemak g|garam g|gula ditambah g|serat g
+// Patty: label biasa di Open Food Facts, daging tanpa perasa (wagyu 25% lemak, lembu 20% lemak)
 // Sumber kcal: Bank Kalori Makanan 2022, KKM (JKN Pahang / HoSHAS); * = Bank Kalori BeSS, KKM
 const G={nasi:'Nasi',mi:'Mi',roti:'Roti',lauk:'Lauk',sayur:'Sayur',buah:'Buah',kuih:'Kuih & snek',barat:'Barat',air:'Minuman'};
 const FOODS=`nasi|Nasi putih|200|2 senduk, 150 g|4|0.5|0|0|0.6
@@ -282,6 +288,8 @@ kuih|Kek keju|220|1 potong besar, 70 g|4|14|0.5|14|0.3
 barat|Burger daging atau ayam|240|1 set, 100 g|12|10|1.4|4|1.3
 barat|Burger special|290|1 set, 130 g|16|14|1.8|5|1.5
 barat|Piza sayur|200|1 keping, 80 g|8|7|1|2|1.8
+barat|Patty daging wagyu|325|1 keping mentah, 113 g|18|28|0.2|0|0
+barat|Patty daging lembu|283|1 keping mentah, 113 g|19|23|0.2|0|0
 barat|Kentang goreng|290|1 cawan kecil, 90 g|3|14|0.5|0|3
 barat|Sosej ayam|220|1 ketul, 80 g|11|17|1.4|1|0.2
 air|Air kosong|0|1 gelas, 250 ml|0|0|0|0|0
@@ -308,7 +316,7 @@ const XK=['gr','gu','sr'],ext=i=>{const b=byName[i.n]?.k===i.k?byName[i.n]:{},o=
 const f1=n=>n<9.95?(Math.round(n*10)/10).toString():fmt(n);
 const HAD={gr:5,gu:37.5,sr:25};
 // Nama lain yang orang taip
-const ALIAS={'Teh susu pekat':'teh tarik teh ais','Kopi susu pekat':'kopi ais','Mi goreng':'mee','Mi kari':'mee curry','Mi rebus':'mee','Mi sup':'mee','Kuetiau goreng':'kuey teow kueh tiau','Air bergas':'coke kola pepsi 100plus','Dal':'dhal kuah','Burger special':'burger ramly','Roti mil penuh':'wholemeal','Kari ayam':'gulai','Kari ikan kembung':'gulai','Kentang goreng':'fries','Tosai':'dosai','Tauhu goreng':'tofu'};
+const ALIAS={'Teh susu pekat':'teh tarik teh ais','Kopi susu pekat':'kopi ais','Mi goreng':'mee','Mi kari':'mee curry','Mi rebus':'mee','Mi sup':'mee','Kuetiau goreng':'kuey teow kueh tiau','Air bergas':'coke kola pepsi 100plus','Dal':'dhal kuah','Burger special':'burger ramly','Roti mil penuh':'wholemeal','Kari ayam':'gulai','Kari ikan kembung':'gulai','Kentang goreng':'fries','Patty daging wagyu':'beef burger patties','Patty daging lembu':'beef burger patties','Tosai':'dosai','Tauhu goreng':'tofu'};
 const MEALS={s:'Sarapan',t:'Tengah hari',m:'Malam',k:'Snek dan minuman'};
 // Nilai MET anggaran daripada Compendium of Physical Activities
 const EX=[['Jalan kaki',3.5],['Jalan laju',4.3],['Jog',7],['Basikal',6.8],['Badminton',5.5],['Futsal',7],['Berenang',6],['Senam aerobik ringan',5],['Angkat berat',3.5]];
@@ -634,9 +642,10 @@ function sugBox(d,m){
   const L=suggest(d,m).slice(0,9),pg=(ui.sg[m]?.pg||0)%3,F=x=>x.md===2?fmt:f1;
   return`<div class="sug"><div class="sh"><b>Cadangan</b><span><button class="txt" data-sgnext="${m}">Tukar</button>${done?`<button class="txt" data-sgclose="${m}">Tutup</button>`:''}</span></div>
 ${d.left<=0?'<p class="mute">Kalori hari ini dah cukup. Kalau masih lapar, ini pilihan yang lebih ringan.</p>':''}${L.slice(pg*3,pg*3+3).map(x=>`<button class="opt" data-sug="${m}" data-ix="${x.ix}"><span><b>${esc(x.items.map(i=>qty(i).replace(' ×','')+i.n).join(', '))}</b><small>${fmt(x.k)} kcal · P ${fmt(x.mm.p)}g · Garam ${f1(x.mm.gr)}g</small>${x.over.length?`<small class="bad">Akan lebih: ${x.over.map(y=>`${y.t.toLowerCase()} ${F(y)(y.a-y.h)}${y.u}`).join(', ')}</small>`:'<small class="good">Dalam had</small>'}</span><i>Pilih</i></button>`).join('')}</div>`}
+const KIRA=()=>'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="3" width="28" height="34" rx="8" fill="#ff9f5a"/><rect x="10.500" y="7.500" width="19" height="8" rx="3" fill="#fff"/><path d="M22 11.500h4.500" stroke="#ff9f5a" stroke-width="2.200" stroke-linecap="round"/><g fill="#fff"><circle cx="13" cy="32" r="2"/><circle cx="20" cy="32" r="2"/><circle cx="27" cy="32" r="2"/></g>'+muka(20,22.500,1)+'</svg>';
 function vMakan(){
   const d=dayOf(cur());
-  return`${dayNav()}<p class="mute" style="text-align:center;margin-bottom:18px">${fmt(d.ate)} dimakan, ${d.left<0?'lebih':'baki'} ${fmt(Math.abs(d.left))} kcal</p><div class="meals">${Object.entries(MEALS).map(([m,t])=>`<section><div class="mh"><i style="background:var(--${m})"></i><h3>${t}</h3><span class="num">${fmt(d.sum[m])}</span></div>
+  return`${dayNav()}<p class="mute" style="text-align:center;margin-bottom:18px">${fmt(d.ate)} dimakan, ${d.left<0?'lebih':'baki'} ${fmt(Math.abs(d.left))} kcal</p><button class="glass kcc" data-kira="1">${KIRA()}<span><b>Kalkulator kalori</b><small>Semak kalori dan nutrisi sebelum makan</small></span></button><div class="meals">${Object.entries(MEALS).map(([m,t])=>`<section><div class="mh"><i style="background:var(--${m})"></i><h3>${t}</h3><span class="num">${fmt(d.sum[m])}</span></div>
 ${d.items.filter(i=>i.m===m).map(i=>{const x=mac(i),q=i.q||1,e=ext(i),et=xtx(Object.fromEntries(XK.map(y=>[y,e[y]==null?null:e[y]*q])));return`<div class="rw"><button class="row" data-edit="${esc(i.id)}"><span>${esc(i.n)}<small>${esc(hidang(i))}</small>${x?`<small>${mtx({p:x.p*q,c:x.c*q,f:x.f*q})}</small>`:''}${et?`<small>${et}</small>`:''}</span><b>${fmt(i.k*q)}</b></button><button class="rm" data-rm="${esc(i.id)}" aria-label="Padam ${esc(i.n)}">${IC.padam}</button></div>`}).join('')}
 <button class="add" data-add="${m}">Tambah ${m==='k'?'snek':'makanan'}</button>${sugBox(d,m)}</section>`).join('')}</div>`}
 
@@ -790,7 +799,7 @@ ${isNew?'':temaBox()}
 <div class="data glass"><h3>Salinan rekod</h3><p>Rekod ada dalam telefon ini sahaja. Kalau apps dibuang atau telefon bertukar, rekod hilang. Simpan satu salinan sekali-sekala.</p><div class="btns">${isNew?'':'<button data-eksport="1">Simpan salinan</button>'}<button data-pulih="1">Pulihkan rekod</button></div><input type="file" id="fail" accept=".txt,.json,text/plain,application/json" aria-label="Fail salinan rekod" hidden></div>
 ${isNew?'':`<div id="pasang">${pasangBox()}</div>`}
 <div class="src"><p>Kiraan guna formula Mifflin-St Jeor. Ini anggaran, bukan nasihat perubatan. Kalau awak ada diabetes, sakit buah pinggang, pernah ada gangguan makan atau ambil ubat harian, jumpa doktor dahulu.</p>
-<p style="margin-top:10px">Kalori makanan daripada <a href="https://jknpahang.moh.gov.my/hoshas/muat-turun/kospen-plus/73-bank-kalori-makanan-2022/file">Bank Kalori Makanan 2022</a> dan <a href="https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/BeSS_Bank-Calorie-Bahagian-Pemakanan-1.pdf">Bank Kalori BeSS</a>, KKM. Hidangan kedai selalunya lebih besar daripada hidangan dalam senarai.</p>
+<p style="margin-top:10px">Kalori makanan daripada <a href="https://jknpahang.moh.gov.my/hoshas/muat-turun/kospen-plus/73-bank-kalori-makanan-2022/file">Bank Kalori Makanan 2022</a> dan <a href="https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/BeSS_Bank-Calorie-Bahagian-Pemakanan-1.pdf">Bank Kalori BeSS</a>, KKM. Patty daging pula anggaran daripada label produk di Open Food Facts. Hidangan kedai selalunya lebih besar daripada hidangan dalam senarai.</p>
 <p style="margin-top:10px">Protein, karbohidrat dan lemak ialah anggaran kasar, bukan angka KKM. Sasaran protein 1.4 g bagi setiap kg berat sasaran, lemak 28% daripada kalori, selebihnya karbohidrat.</p>
 <p style="margin-top:10px">Had harian: garam 5 g (1 sudu teh, semua sumber) dan gula 37.5 g (7.5 sudu teh). Serat pula sasaran, 25 g, daripada julat 20 hingga 30 g dalam RNI Malaysia 2017. Gula di sini ialah gula ditambah dan gula jus. Gula semula jadi dalam buah tidak dikira. Garam, gula dan serat setiap makanan juga anggaran.</p>
 <p style="margin-top:10px">${NETINFO}</p>
@@ -947,7 +956,7 @@ function kemas(x){
 }
 const NETINFO='Carian internet guna <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener noreferrer">Open Food Facts</a> (lesen ODbL), diisi oleh orang ramai, jadi semak dengan label. Gula di situ selalunya jumlah gula, termasuk gula semula jadi. Hanya perkataan carian dihantar.';
 const NETSRC='Untuk makanan berbungkus, daripada Open Food Facts. Perkataan carian sahaja dihantar.',NETWAIT='Sedang cari di Open Food Facts.';
-const NETMORE=q=>`<small>Makanan masak atau dari kedai? <a href="https://www.google.com/search?q=${encodeURIComponent('kalori '+q)}" target="_blank" rel="noopener noreferrer">Cari di Google</a>, kemudian tekan "Isi sendiri".</small>`;
+const NETMORE=q=>'';
 async function sumber(q){
   const kata=q.replace(/[^\p{L}\p{N}%. ]/gu,' ').replace(/\b(and|or|not)\b/gi,' ').replace(/\s+/g,' ').trim();if(!kata)return{L:[],src:[]};
   const r=await fetch('https://search.openfoodfacts.org/search?'+new URLSearchParams({q:kata,page_size:'40',langs:'ms,en',fields:'code,product_name,brands,serving_quantity,serving_size,nutriments'}),{signal:AbortSignal.timeout(20000)});
@@ -966,12 +975,14 @@ async function sumber(q){
 // </carian>
 async function cari(){
   const q=(ui.dlg?.q||'').toLowerCase().trim();if(q.length<2||NET[q]?.s==='cari')return;
-  const lukis=()=>{if(ui.dlg?.t!=='food')return;const now=(ui.dlg.q||'').toLowerCase().trim();if(now===q)foodList()};
+  const lukis=()=>{if(!$('fl'))return;const now=(ui.dlg.q||'').toLowerCase().trim();if(now===q)foodList()};
   NET[q]={s:'cari'};lukis();
   try{const r=await sumber(q),L=r.L.map(kemas).filter(Boolean);NET[q]=L.length?{L,src:r.src}:{e:'Tiada padanan yang boleh dipercayai. Cuba nama lain, atau tekan "Isi sendiri".'}}
   catch(e){NET[q]={e:e?.pesan||({not_granted:'Carian perlukan kebenaran awak. Tekan Cuba lagi dan benarkan.',rate_limited:'Had carian sudah dicapai buat masa ini. Cuba sebentar lagi.'})[e?.code]||'Carian tidak berjaya. Semak sambungan internet, kemudian cuba lagi.'}}
   lukis();
 }
+const GKATA=q=>q.trim()+' kalori kcal protein karbo lemak garam gula serat';
+const webBox=()=>{const q=(ui.dlg.q||'').trim();return`<a class="gg" href="https://www.google.com/search?q=${encodeURIComponent(GKATA(q))}" target="_blank" rel="noopener noreferrer">Cari di Google</a><small>Terus buka carian "${esc(GKATA(q))}".</small>${ui.dlg.t==='kira'?'<button data-own="1">Isi angka yang dijumpai</button>':''}`};
 function foodList(){
   const o=ui.dlg,q=(o.q||'').toLowerCase().trim();let L=allFoods();
   if(q)L=L.filter(f=>q.split(/\s+/).every(w=>(f.n+' '+(ALIAS[f.n]||'')).toLowerCase().includes(w)));
@@ -979,24 +990,26 @@ function foodList(){
   const net=NET[q];shownFoods=net?.L?[...L,...net.L]:L;
   const row=(f,i)=>`<button class="row" data-pick="${i}"><span>${esc(f.n)}<small>${esc(f.u||'1 hidangan')}</small>${f.p!=null?`<small>${mtx(f)}</small>`:''}</span><b>${fmt(f.k)}</b></button>`;
   $('fl').innerHTML=(L.map(row).join('')||`<p class="mute" style="padding:12px 0">${q?'Tiada dalam senarai apps.':'Belum ada makanan di sini.'}</p>`)+(q.length<2?'':
-   `<div class="nt" aria-live="polite">${!net?`<button class="go net" data-net="1">Cari kalori di internet</button><small>${NETSRC}</small>`
+   `<div class="nt" aria-live="polite">${webBox()}${!net?`<button class="net" data-net="1">Cari dalam apps</button><small>${NETSRC}</small>`
     :net.s==='cari'?`<p class="mute">${NETWAIT}</p>`
-    :net.L?.length?`<h3>Daripada internet</h3>${net.L.map((f,i)=>row(f,L.length+i)).join('')}<small>Semak hidangan dan angka sebelum tambah.</small>${net.src.length?`<small>Sumber: ${net.src.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`).join(', ')}</small>`:''}${NETMORE(q)}`
+    :net.L?.length?`<h3>Daripada internet</h3>${net.L.map((f,i)=>row(f,L.length+i)).join('')}<small>Semak hidangan dan angka dahulu.</small>${net.src.length?`<small>Sumber: ${net.src.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`).join(', ')}</small>`:''}${NETMORE(q)}`
     :`<p>${esc(net.e)}</p>${NETMORE(q)}<button data-net="1">Cuba lagi</button>`}</div>`);
   document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.g===o.g));
 }
-const beratO=o=>o.t==='food'?beratU(o.pick?.u):num(o.sg)>0?{v:num(o.sg),unit:beratU(o.u)?.unit||'g'}:null;
+const pilih=o=>o.t==='food'||o.t==='kira'; // dialog yang memilih daripada senarai
+const beratO=o=>pilih(o)?beratU(o.pick?.u):num(o.sg)>0?{v:num(o.sg),unit:beratU(o.u)?.unit||'g'}:null;
 const porsi=()=>`<div class="ps"><div class="seg" role="group" aria-label="Berapa banyak dimakan">${[[.25,'¼ Suku'],[.5,'½ Separuh'],[1,'Penuh']].map(([q,t])=>`<button type="button" data-por="${q}">${t}</button>`).join('')}</div>
 <div class="q"><div><button type="button" data-q="-.5" aria-label="Kurang">−</button><output></output><button type="button" data-q=".5" aria-label="Tambah">+</button></div><label for="d_gram">atau<input id="d_gram" data-d="gram" inputmode="decimal" autocomplete="off" maxlength="6" aria-label="Jumlah dimakan"><span></span></label></div><div id="pw"></div><button class="go" data-ok="1"></button></div>`;
 const kaki=()=>`<div class="df"><p class="err" id="derr" role="alert"></p><b>Berapa banyak dimakan</b>${porsi()}</div>`;
 // Kemas kini pemilih tanpa membina semula medan yang sedang ditaip
 function segar(taip){
   const o=ui.dlg,e=dlg.querySelector('.ps');if(!e)return;
-  const b=beratO(o),ada=o.qty>0,k=o.t==='food'?o.pick.k:num(o.k),gr=$('d_gram');
+  const b=beratO(o),ada=o.qty>0,k=pilih(o)?o.pick.k:num(o.k),gr=$('d_gram');
   e.querySelectorAll('[data-por]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.por===o.qty));
   e.querySelector('output').textContent=ada?suku(o.qty)??Math.round(o.qty*100)/100:'';
   gr.parentNode.hidden=!b;if(b){gr.nextElementSibling.textContent=b.unit;if(!taip)gr.value=ada?kg(o.qty*b.v):''}
   const go=e.querySelector('.go');go.disabled=!ada;go.textContent=!ada?'Isi jumlah dimakan':o.t==='edit'?'Simpan'+(k>=0?`, ${fmt(k*o.qty)} kcal`:''):'Tambah'+(k>=0?` ${fmt(k*o.qty)} kcal`:'');
+  if(o.t==='kira')kiraan();
   $('pw').innerHTML=o.t==='food'&&ada?preWarn(o.pick,o.qty):'';
 }
 function setGram(v){const o=ui.dlg,b=beratO(o),g=num(v);o.qty=b&&g>0&&g/b.v<=20?Math.round(g/b.v*1e4)/1e4:0;segar(true)}
@@ -1008,12 +1021,23 @@ function foot(){
   const o=ui.dlg,p=o.pick;$('df').hidden=!p;
   if(p)$('df').innerHTML=`<div><b>${esc(p.n)}</b> <small>${esc(p.u||'1 hidangan')}</small>${xtx(ext(p))?`<small style="display:block">${xtx(ext(p))}</small>`:''}</div>${porsi()}${beratU(p.u)?'':'<small>Berat hidangan ini belum diisi. Tekan Ubah angka untuk guna gram.</small>'}${p.g==='net'||!beratU(p.u)?'<button data-ubah="1">Ubah angka</button>':''}${p.g==='saya'?'<button class="txt" data-delfood="1">Padam dari senarai saya</button>':''}`,segar()}
 const fld=(k,l,m,ph)=>`<label for="d_${k}">${l}<input id="d_${k}" data-d="${k}" ${m?'inputmode="decimal"':''} autocomplete="off" maxlength="60" value="${esc(ui.dlg[k]??'')}" placeholder="${ph||''}"></label>`;
+// Kalkulator: nilai makanan ikut jumlah dipilih, dan kesannya pada had hari itu. Tiada apa direkod sehingga Tambah ditekan.
+function kiraan(){
+  const o=ui.dlg,p=o.pick,q=o.qty||0,d=dayOf(cur()),H=hadHari(d),s=macros(d.items),e=ext(p),k=Math.round(p.k*q),baki=Math.round(H.kal-d.ate-p.k*q),ada=mac(p);
+  const bar=HN.map(([x,t,u,md])=>{const v=XK.includes(x)?e[x]:ada?ada[x]:null,a=s[x],g=H[x],j=a+(v||0)*q,ov=md&&v>0&&lebih(j,g,md),f=md===2?fmt:f1,w=y=>g?Math.min(100,y/g*100):100;
+    return`<div class="${ov?'ov':''}">${comel(x)}<div><p><b>${t}</b><span>${v==null?'tiada data':ov?`had lebih ${f(j-g)} g`:md?`baki had ${f(Math.max(0,g-j))} g`:j>=g-.05?'cukup hari ini':`perlu lagi ${f(g-j)} g`}</span><em>${v==null?'?':f1(v*q)+' g'}</em></p><i class="ht"><i style="width:${w(a)}%;background:var(--${x});opacity:.35"></i><i style="width:${Math.max(0,w(j)-w(a))}%;background:${ov?'var(--red)':`var(--${x})`}"></i></i></div></div>`}).join('');
+  $('kr').innerHTML=`<div><div class="kb"><b>${fmt(k)}</b><span>kcal</span></div><p class="${baki<0?'bad':''}">${baki<0?`Kalau dimakan, kalori lebih ${fmt(-baki)} kcal`:`Kalau dimakan, baki ${label(cur()).toLowerCase()} ${fmt(baki)} kcal`}</p></div><div class="kn">${bar}</div><p class="mute" style="font-size:13px">Bar pudar ialah yang sudah dimakan, bar terang ialah makanan ini.</p>`}
+const waktu=()=>{const j=new Date().getHours();return j<11?'s':j<16?'t':j<19?'k':'m'};
 function drawDlg(){
-  const o=ui.dlg;dlg.classList.toggle('tall',o.t==='food');
+  const o=ui.dlg;dlg.classList.toggle('tall',pilih(o));
   if(o.t==='food'){
     const has=live(D.makanan).length,fr=freq().length;o.g??=fr?'kerap':'nasi';
     dlg.innerHTML=head(MEALS[o.m])+`<div style="padding:0 16px 8px;display:grid;gap:10px"><div style="display:flex;gap:8px"><input id="d_q" data-d="q" type="search" placeholder="Taip apa-apa makanan" enterkeyhint="search" aria-label="Cari makanan" value="${esc(o.q||'')}"><button data-own="1" style="flex:none">Isi sendiri</button></div>
 <div class="chips">${[...(fr?[['kerap','Kerap']]:[]),...(has?[['saya','Saya']]:[]),...Object.entries(G)].map(([k,t])=>`<button data-g="${k}">${t}</button>`).join('')}</div></div><div class="db" id="fl" style="gap:0"></div><div class="df" id="df" hidden></div>`;foodList();foot()}
+  else if(o.t==='kira'){
+    const p=o.pick;o.g=freq().length?'kerap':'lauk';
+    if(!p){dlg.innerHTML=head('Kalkulator kalori')+`<div style="padding:0 16px 8px"><input id="d_q" data-d="q" type="search" placeholder="Taip makanan, cth. patty wagyu" enterkeyhint="search" aria-label="Makanan untuk disemak" value="${esc(o.q||'')}"></div><div class="db" id="fl" style="gap:0"></div>`;foodList()}
+    else{dlg.innerHTML=head('Kalkulator kalori')+`<div class="db kr"><div><button class="txt" data-kbalik="1">‹ Semak makanan lain</button><h3>${esc(p.n)}</h3><small class="mute">Penuh: ${esc(p.u||'1 hidangan')}</small></div><div id="kr" class="kr" aria-live="polite"></div></div><div class="df" id="kf">${porsi().replace('<div id="pw"></div><button class="go"',`<div id="pw"></div><div class="krk"><select id="d_m" data-d="m" aria-label="Rekod pada waktu makan">${opts(Object.entries(MEALS),o.m)}</select><button class="go"`)}</div></div>`;segar()}}
   else if(o.t==='own')dlg.innerHTML=head('Isi sendiri')+`<div class="db">${fld('n','Nama makanan',0,'cth. Nasi ayam gepuk')}${fld('k','Kalori satu hidangan penuh (kcal)',1,'cth. 650')}${fld('sg','Berat satu hidangan penuh (g atau ml), kalau tahu',1,'cth. 40')}${fld('p','Protein (g), kalau tahu',1,'')}<div class="two" style="grid-template-columns:1fr 1fr">${fld('c','Karbo (g)',1,'')}${fld('f','Lemak (g)',1,'')}${fld('gr','Garam (g)',1,'')}${fld('gu','Gula (g)',1,'')}</div>${fld('sr','Serat (g)',1,'')}<label class="ck" for="d_keep"><input type="checkbox" id="d_keep" data-d="keep" ${o.keep?'checked':''}>Simpan dalam senarai saya</label></div>${kaki()}`;
   else if(o.t==='edit'){const x=o.m==='x';dlg.innerHTML=head('Ubah rekod')+`<div class="db">${fld('n','Nama')}${fld('k',x?'Kalori dibakar (kcal)':'Kalori satu hidangan penuh (kcal)',1)}${x?'':`${fld('sg','Berat satu hidangan penuh (g atau ml), kalau tahu',1,'cth. 40')}${fld('p','Protein (g), kalau tahu',1,'')}<div class="two" style="grid-template-columns:1fr 1fr">${fld('c','Karbo (g)',1,'')}${fld('f','Lemak (g)',1,'')}${fld('gr','Garam (g)',1,'')}${fld('gu','Gula (g)',1,'')}</div>${fld('sr','Serat (g)',1,'')}<label for="d_m">Waktu makan<select id="d_m" data-d="m">${opts(Object.entries(MEALS),o.m)}</select></label>`}${x?'<p class="err" id="derr" role="alert"></p><button class="go" data-ok="1">Simpan</button>':''}<button class="txt" data-del="1">Padam rekod</button></div>${x?'':kaki()}`}
   else if(o.t==='ex')dlg.innerHTML=head('Senaman')+`<div class="db"><label for="d_e">Jenis<select id="d_e" data-d="e">${opts([...EX.map((e,i)=>[i,e[0]]),['x','Lain, isi kalori sendiri']],o.e)}</select></label>${o.e==='x'?fld('n','Nama senaman',0,'cth. Zumba')+fld('k','Kalori dibakar (kcal)',1,'cth. 200'):fld('min','Berapa minit',1,'cth. 30')}<p id="exr" class="num" style="font-size:22px"></p><p class="mute">Anggaran ikut berat awak. Jam atau mesin selalunya tunjuk lebih tinggi.</p><p class="err" id="derr" role="alert"></p><button class="go" data-ok="1">Tambah</button></div>`,exr();
@@ -1022,7 +1046,7 @@ function drawDlg(){
   else if(o.t==='tmp'){dlg.innerHTML=head('Berat pada tarikh')+`<div class="db"><label for="d_tamat">Pilih tarikh<input type="date" id="d_tamat" data-d="tamat" min="${shift(today(),1)}" max="${shift(today(),MAKS-30)}" value="${esc(o.tamat)}"></label><div id="tmr" aria-live="polite"></div><p class="err" id="derr" role="alert"></p><button class="go" data-ok="1">Simpan</button>${D.profil.tamat?'<button class="txt" data-buang="1">Buang tarikh ini</button>':''}</div>`;tmr()}
   else if(o.t==='had'){dlg.innerHTML=head('Had harian saya')+`<div class="db" style="gap:0"><p class="mute" style="margin-bottom:6px">Kosongkan ruang untuk ikut cadangan apps.</p>${[['kal','Kalori','kcal'],...HN].map(([k,t,u])=>`<label class="hd" for="d_${k}">${comel(k)}<span><b>${t}</b><small id="hc_${k}"></small></span><input id="d_${k}" data-d="${k}" inputmode="decimal" autocomplete="off" maxlength="6" value="${esc(o[k]??'')}"><u>${u}</u></label>${k==='kal'?'<p class="hw" id="hw" role="status"></p>':''}`).join('')}<p class="mute" id="hj" style="margin-top:10px"></p><p class="err" id="derr" role="alert"></p><button class="go" data-ok="1" style="margin-top:14px">Simpan</button><button class="txt" data-asal="1">Guna semua had cadangan</button></div>`;hadR()}
   else if(o.t==='w')dlg.innerHTML=head('Berat')+`<div class="db"><label for="d_date">Tarikh<input type="date" id="d_date" data-d="date" max="${today()}" value="${esc(o.date)}"></label>${fld('kg','Berat (kg)',1,'cth. 71.2')}<p class="err" id="derr" role="alert"></p><button class="go" data-ok="1">Simpan</button>${o.old&&weights().length>1?'<button class="txt" data-del="1">Padam rekod</button>':''}</div>`;
-  if(o.t!=='food')segar();
+  if(!pilih(o))segar();
 }
 function exr(){const o=ui.dlg,m=num(o.min);if($('exr'))$('exr').textContent=o.e!=='x'&&m>0&&m<=600?burn(EX[o.e][1],m,lastW())+' kcal':''}
 const tarikhSah=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')&&s>today()&&s<=shift(today(),MAKS-30);
@@ -1049,6 +1073,7 @@ const derr=t=>{$('derr').textContent=t};
 function ok(){
   const o=ui.dlg,date=cur();
   if(dlg.querySelector('.ps')&&!(o.qty>0))return;
+  if(o.t==='kira'){const p=o.pick;if(!p||!(o.qty>0))return;const id=uid();putItem(date,id,{m:o.m,n:p.n,k:p.k,u:p.u||'',q:o.qty,...(p.p!=null?{p:p.p,c:p.c,f:p.f}:{}),...ext(p),at:Date.now()});closeDlg();return toast(p.n+' ditambah.',()=>padam(date,id),'Batal')}
   if(o.t==='food'){if(!o.pick)return;const p=o.pick,id=uid();putItem(date,id,{m:o.m,n:p.n,k:p.k,u:p.u||'',q:o.qty,...(p.p!=null?{p:p.p,c:p.c,f:p.f}:{}),...ext(p),at:Date.now()});o.pick=null;o.qty=1;o.q='';$('d_q').value='';foodList();foot();save();return toast(p.n+' ditambah.',()=>padam(date,id),'Batal')}
   if(o.t==='step'){const v=num(String(o.st).replace(/[, ]/g,''));if(!(v>=0&&v<=100000))return derr('Isi angka antara 0 dan 100,000.');write('log',date,{date,target:dayOf(date).target,langkah:Math.round(v)});closeDlg();return toast('Langkah disimpan.')}
   if(o.t==='had'){const{v,c,e}=bacaHad();if(e)return derr(e);for(const k in v)if(v[k]===c[k])v[k]=null;ui.form=null;write('profil','',{had:v});closeDlg();return toast('Had disimpan.')}
@@ -1097,7 +1122,9 @@ document.addEventListener('click',ev=>{
   else if(s.w){const old=s.w!=='1';openDlg({t:'w',date:old?s.w:cur(),old:old?s.w:'',kg:old?D.berat.items[s.w].kg:''})}
   else if(s.x)closeDlg();
   else if(s.g&&o){o.g=s.g;o.q='';$('d_q').value='';foodList()}
-  else if(s.pick){o.pick=shownFoods[s.pick];o.qty=1;foot()}
+  else if(s.kira)openDlg({t:'kira',m:waktu(),qty:1});
+  else if(s.kbalik){o.pick=null;drawDlg()}
+  else if(s.pick){o.pick=shownFoods[s.pick];o.qty=1;if(o.t==='kira')drawDlg();else foot()}
   else if(s.por){o.qty=+s.por;segar()}
   else if(s.q){const q=o.qty||0;o.qty=Math.min(20,Math.max(.25,+s.q>0?Math.floor(q*2)/2+.5:Math.ceil(q*2)/2-.5));segar()}
   else if(s.own)openDlg({t:'own',m:o.m,n:o.q||'',k:'',sg:'',qty:1,keep:true});
