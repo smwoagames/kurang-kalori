@@ -188,6 +188,7 @@ nav{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 // ---------- Data makanan: [nama, kcal, hidangan, kumpulan] ----------
 // Lajur: kumpulan|nama|kcal|hidangan|protein g|lemak g|garam g|gula ditambah g|serat g
 // Patty: label biasa di Open Food Facts, daging tanpa perasa (wagyu 25% lemak, lembu 20% lemak)
+// Masakan tanpa garam tambahan: USDA FoodData Central; garamnya hanya natrium semula jadi
 // Sumber kcal: Bank Kalori Makanan 2022, KKM (JKN Pahang / HoSHAS); * = Bank Kalori BeSS, KKM
 const G={nasi:'Nasi',mi:'Mi',roti:'Roti',lauk:'Lauk',sayur:'Sayur',buah:'Buah',kuih:'Kuih & snek',barat:'Barat',air:'Minuman'};
 const FOODS=`nasi|Nasi putih|200|2 senduk, 150 g|4|0.5|0|0|0.6
@@ -227,6 +228,9 @@ roti|Sandwic telur|70|1 keping, 30 g|3|3|0.4|0.5|0.5
 roti|Sandwic sardin|80|1 keping, 30 g|4|3|0.4|0.7|0.6
 roti|Sandwic ayam|80|1 keping, 30 g|4|3|0.4|0.5|0.5
 roti|Bijirin sarapan|130|1 cawan, 40 g|3|1|0.5|5|2.5
+roti|Oat masak dengan air|150|1 mangkuk, 240 g|5|2.8|0.02|0|4
+roti|Ubi keledek rebus|85|1 biji kecil, 100 g|1.6|0.1|0.07|0|3
+roti|Jagung rebus|95|1 tongkol, 100 g|3.4|1.5|0|0|2.4
 roti|Mentega|80|1 sudu teh, 10 g|0.1|8.7|0.2|0|0
 roti|Kaya|80|1 sudu makan, 30 g|1|2.5|0.1|11|0.1
 lauk|Ayam goreng|270|1 ketul, 120 g|26|16|1.5|0|0.4
@@ -251,6 +255,11 @@ lauk|Telur rebus|75|1 biji, 50 g|6.3|5.2|0.2|0|0
 lauk|Telur dadar|100|1 potong, 45 g|6|8|0.5|0|0
 lauk|Tauhu goreng|70|1 keping, 40 g|5.5|5|0.1|0|0.6
 lauk|Tempe goreng|255|1 keping, 70 g|14|17|0.4|0|3.5
+lauk|Dada ayam panggang tanpa garam|160|1 keping, 100 g|31|3.6|0.19|0|0
+lauk|Ikan kukus tanpa garam|120|1 ekor kecil, 100 g|24|2.6|0.22|0|0
+lauk|Tauhu kukus|75|1 keping, 100 g|8|4.5|0.02|0|0.3
+lauk|Tempe panggang tanpa garam|135|1 keping, 70 g|14|8|0.03|0|3.5
+sayur|Sayur rebus tanpa garam|25|1 mangkuk kecil, 80 g|2|0.2|0.05|0|2.2
 sayur|Kangkung goreng|50|1 senduk, 60 g|1.6|3.8|0.8|0.5|1.3
 sayur|Sayur campur goreng|50|1 senduk, 60 g|1.2|3.5|0.8|0.5|1.5
 sayur|Kailan goreng|40|1 senduk, 60 g|1.3|2.8|0.8|0.5|1.4
@@ -588,7 +597,14 @@ Capati:1+Dal:1
 Sandwic telur:2+Pisang berangan:1
 Roti mil penuh:1+Telur dadar:1+Betik:1
 Roti canai:1+Dal:1
-Nasi goreng kampung:1+Telur rebus:1`,
+Nasi goreng kampung:1+Telur rebus:1
+Oat masak dengan air:1+Pisang berangan:1
+Oat masak dengan air:1+Telur rebus:1
+Oat masak dengan air:1+Epal merah:1+Tauhu kukus:1
+Ubi keledek rebus:2+Tauhu kukus:1
+Jagung rebus:1+Telur rebus:1
+Jagung rebus:1+Betik:1
+Ubi keledek rebus:1+Telur rebus:2`,
 t:`Nasi putih:.5+Sup ayam:1+Ulam:1
 Ikan kembung bakar:2+Sup sayur:1+Ulam:2
 Nasi putih:.5+Kari ikan kembung:1+Ulam:1
@@ -603,7 +619,22 @@ Nasi putih:1+Asam pedas ikan merah:1+Kailan goreng:1
 Mi tom yam ayam:1
 Laksa:1+Telur rebus:1
 Nasi putih:1+Rendang daging:1+Ulam:2
-Nasi putih:1+Kari ayam:1+Taugeh:1`,
+Nasi putih:1+Kari ayam:1+Taugeh:1
+Nasi putih:.5+Dada ayam panggang tanpa garam:1+Sayur rebus tanpa garam:1
+Nasi putih:1+Dada ayam panggang tanpa garam:1+Ulam:2
+Nasi putih:.5+Ikan kukus tanpa garam:1+Ulam:2
+Nasi putih:1+Ikan kukus tanpa garam:1+Sayur rebus tanpa garam:1
+Nasi putih:.5+Tempe panggang tanpa garam:1+Ulam:2
+Nasi putih:.5+Tauhu kukus:2+Sayur rebus tanpa garam:1
+Nasi putih:1+Tauhu kukus:1+Taugeh:1
+Nasi putih:.5+Sayur rebus tanpa garam:1+Ulam:1
+Ubi keledek rebus:1+Dada ayam panggang tanpa garam:1+Sayur rebus tanpa garam:1
+Jagung rebus:1+Tauhu kukus:1+Ulam:1
+Dada ayam panggang tanpa garam:1+Sayur rebus tanpa garam:2
+Ikan kukus tanpa garam:1+Ulam:2+Taugeh:1
+Tempe panggang tanpa garam:1+Sayur rebus tanpa garam:1
+Tauhu kukus:1+Ulam:1+Taugeh:1
+Sayur rebus tanpa garam:1+Ulam:1`,
 m:`Nasi putih:.5+Ikan kembung bakar:2+Sup sayur:1
 Sup ayam:1+Roti mil penuh:1+Telur rebus:1
 Satay ayam:1+Nasi impit:1+Taugeh:1
@@ -615,7 +646,22 @@ Tauhu goreng:2+Telur rebus:1+Sayur campur goreng:1
 Ikan kembung bakar:2+Ulam:2+Taugeh:1
 Nasi putih:.5+Sambal sotong:1+Kailan goreng:1
 Telur rebus:2+Sup sayur:1
-Nasi putih:.5+Ayam percik:.5+Ulam:1`,
+Nasi putih:.5+Ayam percik:.5+Ulam:1
+Nasi putih:.5+Dada ayam panggang tanpa garam:1+Sayur rebus tanpa garam:1
+Nasi putih:1+Dada ayam panggang tanpa garam:1+Ulam:2
+Nasi putih:.5+Ikan kukus tanpa garam:1+Ulam:2
+Nasi putih:1+Ikan kukus tanpa garam:1+Sayur rebus tanpa garam:1
+Nasi putih:.5+Tempe panggang tanpa garam:1+Ulam:2
+Nasi putih:.5+Tauhu kukus:2+Sayur rebus tanpa garam:1
+Nasi putih:1+Tauhu kukus:1+Taugeh:1
+Nasi putih:.5+Sayur rebus tanpa garam:1+Ulam:1
+Ubi keledek rebus:1+Dada ayam panggang tanpa garam:1+Sayur rebus tanpa garam:1
+Jagung rebus:1+Tauhu kukus:1+Ulam:1
+Dada ayam panggang tanpa garam:1+Sayur rebus tanpa garam:2
+Ikan kukus tanpa garam:1+Ulam:2+Taugeh:1
+Tempe panggang tanpa garam:1+Sayur rebus tanpa garam:1
+Tauhu kukus:1+Ulam:1+Taugeh:1
+Sayur rebus tanpa garam:1+Ulam:1`,
 k:`Jambu batu:1
 Epal merah:1
 Pisang berangan:1
@@ -629,25 +675,35 @@ Kacang rebus:.5
 Epal merah:1+Kacang rebus:.5
 Air soya:1
 Popia goreng:1
-Karipap:1`};
+Karipap:1
+Jagung rebus:1
+Ubi keledek rebus:1
+Tauhu kukus:1
+Tembikai:.5
+Ulam:1`};
 for(const k in SET)SET[k]=SET[k].split('\n').map(l=>l.split('+').map(x=>{const[n,q]=x.split(':');return{f:byName[n],q:+q}}));
 const PART={s:.25,t:.35,m:.3,k:.1};
-// Susun ikut: tidak melebihi had, dekat dengan bahagian kalori sesi itu, lebih protein dan serat, belum dimakan hari ini
+// Hanya menu yang muat dalam semua had. Bila had memang sudah dilepasi, menu dibenarkan kalau tambahannya sekadar
+// kesan semula jadi (SIKIT). Disusun ikut bahagian kalori sesi itu, protein dan serat, dan yang belum dimakan hari ini.
+const SIKIT={f:1,c:4,gr:.1,gu:.5};
 function suggest(d,m){
   const total=d.target,open=Object.keys(PART).filter(k=>k===m||!d.items.some(i=>i.m===k&&i.k>0)),share=PART[m]/open.reduce((a,k)=>a+PART[k],0);
-  const budget=Math.max(0,Math.min(d.left*share,total*PART[m]*1.3)),had=new Set(d.items.map(i=>i.n)),seed=cur().split('-').reduce((a,b)=>a*31+ +b,m.charCodeAt(0));
+  const budget=Math.max(0,Math.min(d.left*share,total*PART[m]*1.3)),had=new Set(d.items.map(i=>i.n)),seed=cur().split('-').reduce((a,b)=>a*31+ +b,m.charCodeAt(0)),was=status(d);
   return SET[m].map((parts,ix)=>{
-    const items=parts.map(({f,q})=>({...f,q,m})),k=items.reduce((a,i)=>a+i.k*i.q,0),mm=macros(items),was=status(d);
-    const over=status({...d,items:[...d.items,...items],ate:d.ate+k}).filter((x,i)=>x.over&&(x.md===2?Math.round(x.a-was[i].a)>0:x.a>was[i].a+.05));
-    const score=over.reduce((a,x)=>a+(x.k==='kal'?2:1)+3*(x.a-Math.max(x.h,was.find(y=>y.k===x.k).a))/x.h,0)*2+Math.abs(k-budget)/Math.max(budget,120)-mm.p/60-mm.sr/25+mm.gr/8+parts.filter(p=>had.has(p.f.n)).length*.25+((seed*(ix+7)*2654435761>>>0)%100)/400;
-    return{ix,items,k,mm,over,score}}).sort((a,b)=>a.score-b.score)}
+    const items=parts.map(({f,q})=>({...f,q,m})),k=items.reduce((a,i)=>a+i.k*i.q,0),mm=macros(items);
+    const naik=status({...d,items:[...d.items,...items],ate:d.ate+k}).map((x,i)=>({...x,n:x.a-was[i].a})).filter(x=>x.a>x.h+1e-6&&x.n>1e-6);
+    const score=Math.abs(k-budget)/Math.max(budget,120)-mm.p/60-mm.sr/25+mm.gr/8+parts.filter(p=>had.has(p.f.n)).length*.25+((seed*(ix+7)*2654435761>>>0)%100)/400;
+    return{ix,items,k,mm,naik,muat:naik.every(x=>x.n<=(SIKIT[x.k]||0)+1e-6),score}}).filter(x=>x.muat).sort((a,b)=>a.score-b.score)}
 function sugBox(d,m){
   if(cur()!==today())return'';
   const done=d.items.some(i=>i.m===m&&i.k>0),show=ui.sg[m]?.open??!done;
   if(!show)return`<button class="add" data-sgopen="${m}">Lihat 3 cadangan</button>`;
-  const L=suggest(d,m).slice(0,9),pg=(ui.sg[m]?.pg||0)%3,F=x=>FM(x.md);
-  return`<div class="sug"><div class="sh"><b>Cadangan</b><span><button class="txt" data-sgnext="${m}">Tukar</button>${done?`<button class="txt" data-sgclose="${m}">Tutup</button>`:''}</span></div>
-${d.left<=0?'<p class="mute">Kalori hari ini dah cukup. Kalau masih lapar, ini pilihan yang lebih ringan.</p>':''}${L.slice(pg*3,pg*3+3).map(x=>`<button class="opt" data-sug="${m}" data-ix="${x.ix}"><span><b>${esc(x.items.map(i=>qty(i).replace(' ×','')+i.n).join(', '))}</b><small>${fmt(x.k)} kcal · P ${fmt(x.mm.p)}g · Garam ${fg(x.mm.gr)}mg</small>${x.over.length?`<small class="bad">Akan lebih: ${x.over.map(y=>`${y.t.toLowerCase()} ${F(y)(y.a-y.h)}${y.u}`).join(', ')}</small>`:'<small class="good">Dalam had</small>'}</span><i>Pilih</i></button>`).join('')}</div>`}
+  const L=suggest(d,m).slice(0,9),hl=Math.ceil(L.length/3),pg=(ui.sg[m]?.pg||0)%(hl||1),S=status(d).filter(x=>x.near||x.over);
+  const nm=a=>a.map(x=>x.t.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' dan $1'),pen=S.filter(x=>x.a>=x.h),dkt=S.filter(x=>x.a<x.h);
+  const sebab=[pen.length?nm(pen)+' sudah cukup untuk hari ini':'',dkt.length?nm(dkt)+' hampir had':''].filter(Boolean).join(' dan ');
+  return`<div class="sug"><div class="sh"><b>Cadangan</b><span>${hl>1?`<button class="txt" data-sgnext="${m}">Tukar</button>`:''}${done?`<button class="txt" data-sgclose="${m}">Tutup</button>`:''}</span></div>
+${!L.length?`<p class="mute">${d.left<=0?'Kalori hari ini sudah cukup, jadi tiada menu dicadangkan. Kalau masih lapar, ulam atau sayur rebus tanpa garam paling ringan.':`Tiada menu yang muat dalam baki hari ini, sebab ${sebab||'baki kalori tinggal sikit'}.`}</p>`
+:`${sebab?`<p class="mute">Menu ini dipilih sebab ${sebab}.</p>`:''}${L.slice(pg*3,pg*3+3).map(x=>`<button class="opt" data-sug="${m}" data-ix="${x.ix}"><span><b>${esc(x.items.map(i=>qty(i).replace(' ×','')+i.n).join(', '))}</b><small>${fmt(x.k)} kcal · P ${fmt(x.mm.p)}g · Garam ${fg(x.mm.gr)}mg</small><small class="good">${x.naik.length?`Hampir tiada tambahan ${nm(x.naik)}`:'Dalam had'}</small></span><i>Pilih</i></button>`).join('')}`}</div>`}
 const KIRA=()=>'<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="3" width="28" height="34" rx="8" fill="#ff9f5a"/><rect x="10.500" y="7.500" width="19" height="8" rx="3" fill="#fff"/><path d="M22 11.500h4.500" stroke="#ff9f5a" stroke-width="2.200" stroke-linecap="round"/><g fill="#fff"><circle cx="13" cy="32" r="2"/><circle cx="20" cy="32" r="2"/><circle cx="27" cy="32" r="2"/></g>'+muka(20,22.500,1)+'</svg>';
 function vMakan(){
   const d=dayOf(cur());
@@ -805,7 +861,7 @@ ${isNew?'':temaBox()}
 <div class="data glass"><h3>Salinan rekod</h3><p>Rekod ada dalam telefon ini sahaja. Kalau apps dibuang atau telefon bertukar, rekod hilang. Simpan satu salinan sekali-sekala.</p><div class="btns">${isNew?'':'<button data-eksport="1">Simpan salinan</button>'}<button data-pulih="1">Pulihkan rekod</button></div><input type="file" id="fail" accept=".txt,.json,text/plain,application/json" aria-label="Fail salinan rekod" hidden></div>
 ${isNew?'':`<div id="pasang">${pasangBox()}</div>`}
 <div class="src"><p>Kiraan guna formula Mifflin-St Jeor. Ini anggaran, bukan nasihat perubatan. Kalau awak ada diabetes, sakit buah pinggang, pernah ada gangguan makan atau ambil ubat harian, jumpa doktor dahulu.</p>
-<p style="margin-top:10px">Kalori makanan daripada <a href="https://jknpahang.moh.gov.my/hoshas/muat-turun/kospen-plus/73-bank-kalori-makanan-2022/file">Bank Kalori Makanan 2022</a> dan <a href="https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/BeSS_Bank-Calorie-Bahagian-Pemakanan-1.pdf">Bank Kalori BeSS</a>, KKM. Patty daging pula anggaran daripada label produk di Open Food Facts. Hidangan kedai selalunya lebih besar daripada hidangan dalam senarai.</p>
+<p style="margin-top:10px">Kalori makanan daripada <a href="https://jknpahang.moh.gov.my/hoshas/muat-turun/kospen-plus/73-bank-kalori-makanan-2022/file">Bank Kalori Makanan 2022</a> dan <a href="https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/BeSS_Bank-Calorie-Bahagian-Pemakanan-1.pdf">Bank Kalori BeSS</a>, KKM. Patty daging pula anggaran daripada label produk di Open Food Facts. Makanan tanpa garam tambahan, oat, jagung dan ubi keledek ikut USDA FoodData Central. Hidangan kedai selalunya lebih besar daripada hidangan dalam senarai.</p>
 <p style="margin-top:10px">Protein, karbohidrat dan lemak ialah anggaran kasar, bukan angka KKM. Sasaran protein 1.4 g bagi setiap kg berat sasaran, lemak 28% daripada kalori, selebihnya karbohidrat.</p>
 <p style="margin-top:10px">Had harian: garam 5,000 mg (5 g atau 1 sudu teh, semua sumber) dan gula 37.5 g (7.5 sudu teh). Serat pula sasaran, 25 g, daripada julat 20 hingga 30 g dalam RNI Malaysia 2017. Gula di sini ialah gula ditambah dan gula jus. Gula semula jadi dalam buah tidak dikira. Garam, gula dan serat setiap makanan juga anggaran.</p>
 <p style="margin-top:10px">${NETINFO}</p>
@@ -1106,7 +1162,7 @@ document.addEventListener('click',ev=>{
   else if(s.warn)openDlg({t:'warn'});
   else if(s.sgopen){ui.sg[s.sgopen]={open:true,pg:0};render()}
   else if(s.sgclose){ui.sg[s.sgclose]={open:false,pg:0};render()}
-  else if(s.sgnext){const x=ui.sg[s.sgnext];ui.sg[s.sgnext]={open:true,pg:((x?.pg||0)+1)%3};render()}
+  else if(s.sgnext){const x=ui.sg[s.sgnext];ui.sg[s.sgnext]={open:true,pg:(x?.pg||0)+1};render()}
   else if(s.sug){const d=cur(),items={},t0=Date.now();SET[s.sug][s.ix].forEach(({f,q},i)=>items[uid()+i]={m:s.sug,n:f.n,k:f.k,u:f.u,q,p:f.p,c:f.c,f:f.f,...ext(f),at:t0+i});
     ui.sg[s.sug]={open:false,pg:0};write('log',d,{date:d,target:dayOf(d).target,items});
     toast(MEALS[s.sug]+' direkod.',()=>{ui.sg[s.sug]={open:true,pg:0};write('log',d,{date:d,target:dayOf(d).target,items:Object.fromEntries(Object.entries(items).map(([k,v])=>[k,{...v,del:true}]))})},'Batal')}
