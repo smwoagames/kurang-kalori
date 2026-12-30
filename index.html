@@ -345,7 +345,8 @@ const DEF=[[250,'Perlahan, kurang 250 kcal sehari'],[500,'Sederhana, kurang 500 
 // ---------- Alat ----------
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fmt=n=>Math.round(n).toLocaleString('en-MY'),kg=n=>(+n).toFixed(1).replace(/\.0$/,'');
-const num=s=>{const v=parseFloat(String(s??'').trim().replace(',','.'));return isFinite(v)?v:NaN};
+// "1,200" dan "1 200" ialah seribu dua ratus; "75,4" ialah 75.4
+const num=s=>{s=String(s??'').trim();if(/^[1-9]\d{0,2}([, ]\d{3})+(\.\d+)?$/.test(s))s=s.replace(/[, ]/g,'');const v=parseFloat(s.replace(',','.'));return isFinite(v)?v:NaN};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>iso(new Date()),at=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)};
 const shift=(s,n)=>{const d=at(s);d.setDate(d.getDate()+n);return iso(d)};
